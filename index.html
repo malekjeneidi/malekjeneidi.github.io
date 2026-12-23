@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malek Jeneidi, Industrial Engineering</title>
+<meta name="description" content="Malek Jeneidi, Industrial Engineering at the University of Central Florida. A drone parts planner, a production line simulation and a folding basketball rebounder.">
+<meta name="theme-color" content="#05070f">
+<link rel="canonical" href="https://malekjeneidi.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://malekjeneidi.github.io/"><meta property="og:site_name" content="Malek Jeneidi">
+<meta property="og:title" content="Malek Jeneidi, Industrial Engineering"><meta property="og:description" content="Industrial engineering projects: a drone parts planner, a production line simulation and a folding basketball rebounder.">
+<meta property="og:image" content="https://malekjeneidi.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Malek Jeneidi, Industrial Engineering, University of Central Florida">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070f'/%3E%3Cpath d='M7 25V13h5v12zm13 0v-9h5v9z' fill='%232f6dff'/%3E%3Cpath d='M13.500 25V7h5v18z' fill='%23ff8fcb'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="assets/app.js"></script>
+</head><body>
+<a class="skip" href="#projects">Skip to projects</a>
+<canvas id="stage" aria-hidden="true"></canvas><div id="tags" aria-hidden="true"></div>
+<nav aria-label="Main"><a class="me" href="#top">Malek Jeneidi</a><div class="menus"><div class="menu"><a href="#projects" aria-expanded="false">Projects</a><div class="drop"><ul><li><a href="#projects"><b>Parts Shortage Planner</b>Drone parts that arrive on time</a></li><li><a href="#line"><b>Production Line Simulation</b>Finding the bottleneck</a></li><li><a href="#rebound"><b>Rebound Pro</b>Basketball rebounder and stress analysis</a></li></ul></div></div><div class="menu"><a href="#experience" aria-expanded="false">Experience</a><div class="drop"><ul><li><a href="#job-ucf"><b>Research &amp; Development Assistant</b>University of Central Florida</a></li><li><a href="#job-orange"><b>Industrial Engineering Intern</b>Orange</a></li><li><a href="#job-target"><b>Supply Chain/Fulfillment Expert</b>Target</a></li><li><a href="#job-vivint"><b>Sales Representative</b>Vivint</a></li><li><a href="#job-karvoy"><b>Data Analyst</b>Karvoy AI</a></li></ul></div></div><div class="menu"><a href="#contact" aria-expanded="false">Contact</a><div class="drop"><ul><li><a href="#contact" data-show="tel:"><b>Phone</b>(407) 669-6646</a></li><li><a href="#contact" data-show="mailto:"><b>Email</b>mjeneidi06@gmail.com</a></li><li><a href="#contact" data-show="https://www.linkedin"><b>LinkedIn</b>linkedin.com/in/malekjeneidi</a></li><li><a href="#contact" data-show="Malek"><b>Resume</b>PDF</a></li></ul></div></div></div><i id="bar" aria-hidden="true"></i></nav>
+
+<header class="hero" id="top"><div class="pin">
+<div class="photo"><img class="portrait" src="pictures/portrait-glow.webp" width="1450" height="1874" alt="Malek Jeneidi, smiling in a graduation cap and gown" fetchpriority="high"></div>
+<div class="name"><h1><span>Malek</span> <span>Jeneidi</span></h1>
+<p class="major">Industrial Engineering<br>University of Central Florida</p></div>
+<ul class="facts"><li><b>Class of 2029</b>B.S. in Industrial Engineering</li><li><b>R&amp;D Assistant</b>UCF Industrial Engineering</li><li><b>Six Sigma Yellow Belt</b>plus CSWA and OSHA 10-Hour</li></ul>
+<a class="cue" href="#projects">Scroll to take apart a drone<i aria-hidden="true"></i></a>
+</div></header>
+
+<main>
+<section class="scene" id="projects" data-scene="drone"><div class="pin"><div class="steps">
+<div class="step"><h2>Parts Shortage Planner</h2><p class="lede">This drone is built from 14 kinds of parts. The planner makes sure every one arrives on time.</p></div>
+<div class="step"><h3>14 parts, 6 suppliers</h3><p>The camera takes nine weeks to arrive. A standoff takes one. Order late and the line stops, order early and cash sits on a shelf.</p></div>
+<div class="step"><h3>One missing <em>$1 connector</em> grounds the whole drone</h3><p>It stops the line just as surely as a $480 camera, but costs far less to keep in stock. So each part gets its own safety margin.</p></div>
+<div class="step"><h3>28% to 81% built on time</h3><p>Across 30 simulated factories, compared with trusting the lead times suppliers quote.</p></div>
+</div></div></section>
+<section class="proof"><div class="in">
+<a class="screen" href="parts-shortage-planner/dashboard.html"><img src="pictures/shortage-map-dark.webp" width="2290" height="1210" decoding="async" alt="Dashboard map of 14 parts over 20 weeks, showing when each one runs out"></a>
+<div class="under"><p>The dashboard shows which parts will run out, weeks ahead, and what to order first. It holds <b>28% less stock</b> than ordering everything three weeks early, with a similar on-time rate.</p>
+<div class="btns"><a class="btn full" href="parts-shortage-planner/dashboard.html">Open the dashboard</a><a class="btn" href="parts-shortage-planner/case-study.pdf">One-page summary</a><a class="btn" href="parts-shortage-planner/shortage-report.xlsx">Excel file</a></div>
+<p class="fine">Python, SQL, Excel. All data is simulated. Built with AI assistance.</p></div></div></section>
+
+<section class="scene" id="line" data-scene="line"><div class="pin"><div class="steps wide">
+<div class="step"><h2>Production Line Simulation</h2><p class="lede">Eight stations build the drone. The factory needs 24 a week.</p></div>
+<div class="step"><h3>It only builds 21.7</h3><p>Each column is the time one drone needs. <em>Wiring</em> and <em>flight test</em> are over the limit.</p></div>
+<div class="step"><h3>Fix one, and the other still holds the line back</h3><p>Wiring is now fast enough. Flight test, with its breakdowns and retests, is not.</p></div>
+<div class="step"><h3>Three small fixes: 25.7 a week</h3><p>A $19,000 plan beats a $60,000 second tester. I tested all 48 combinations to find it.</p></div>
+</div></div></section>
+<section class="proof"><div class="in">
+<div class="screen" id="run"><a href="production-line-simulation/dashboard.html"><img src="pictures/line-replay-dark.webp" width="2290" height="1020" decoding="async" alt="Dashboard replay of the eight-station line, with numbered drones moving between stations"></a></div>
+<div class="under"><p>Turn fixes on and off and watch the bottleneck move. Together the fixes add <b>4.0 drones a week</b>, almost twice the 2.1 you get by adding up their separate gains.</p>
+<div class="btns"><a class="btn full" href="production-line-simulation/dashboard.html">Open the dashboard</a><a class="btn" href="production-line-simulation/case-study.pdf">One-page summary</a><a class="btn" href="production-line-simulation/line-report.xlsx">Excel file</a></div>
+<p class="fine">Python, SimPy, SciPy, Excel. All data is simulated. Built with AI assistance.</p></div></div></section>
+
+<section class="scene long" id="rebound" data-scene="rebound"><div class="pin"><div class="steps">
+<div class="step"><h2>Rebound Pro</h2><p class="lede">A basketball rebounder with no motor and no plug. I designed it, built a full-size prototype and tested it with 15 players.</p></div>
+<div class="step"><h3>Folds in 8 seconds</h3><p>Sets up in 16. My target was 30, and the prototype cost under $40.</p></div>
+<div class="step"><h3>13 of 15 players got the ball back over 80% of the time</h3><p>This model is the redesign: a metal frame, 28 bungee cords and rubber feet.</p></div>
+<div class="step"><h3>Finite element analysis</h3><p>The frame, net and cords are split into 1,499 small pieces, then loaded with one made shot.</p></div>
+<div class="step"><h3>The ball pushes with 118 N</h3><p>It lands at 7 m/s. Pressure peaks at 11.8 kPa in the middle of the net, which sinks 10 cm.</p></div>
+<div class="step"><h3>The frame uses 23% of its strength</h3><p>Stress peaks at 47 MPa in the bottom corners, mostly from the cords pulling inward. So a 2 mm tube wall is enough, at about 10 kg. The 5 mm in my report would weigh 22 kg, over my 15 kg limit.</p><p class="fine">Simplified model. Net and cord stiffness are assumed. Built with AI assistance.</p></div>
+<div class="step"><h3>The cords wear out first</h3><p>They stay stretched about 50%, even between practices. Replace them every two years for a team, or every year with daily use. The steel frame outlasts them.</p><p class="fine">Estimates, not tests. A team takes 500 shots, 80 times a year. Daily use is 1,000 shots, 300 days a year. Based on makers' figures for trampoline cords and nets.</p></div>
+</div></div></section>
+<section class="reel" aria-label="How Rebound Pro was made"><div class="pin"><div class="reel-top"><div><h3>From idea to product</h3><p>Research, four designs, drawings, a prototype, player tests and production costs.</p></div><a class="btn full" href="rebound-pro-full-project.pdf" target="_blank" rel="noopener">Open the full project</a></div><ol class="track">
+<li><div><img src="pictures/rebound-1-sketch.jpg" width="354" height="410" decoding="async" alt="Pencil sketch of a ball dropping through a hoop and bouncing back off a ramp"></div><p><b>Sketch</b>Four ideas, compared with players and a coach</p></li>
+<li><div><img class="cover" src="pictures/rebound-2-model.png" width="347" height="505" decoding="async" alt="Small cardboard model of the rebounder under a hoop, beside a wooden figure"></div><p><b>Model</b>Cardboard, to check size and angle</p></li>
+<li><div><img src="pictures/rebound-3-cad.png" width="429" height="397" decoding="async" alt="3D drawing of the wooden frame with a woven net"></div><p><b>3D design</b>A frame, a woven elastic net and folding legs</p></li>
+<li><div><img class="cover" src="pictures/rebound-4-test.jpg" width="479" height="843" decoding="async" style="object-position:50% 100%" alt="The full-size prototype under a hoop in a school gym during a test"></div><p><b>Prototype</b>It worked, but at about 18 kg it was too heavy, and only 2 of 15 players found it comfortable to carry</p></li>
+<li><div><img src="pictures/rebound-5-redesign.png" width="845" height="713" decoding="async" alt="3D drawing of the redesign with a round metal frame, bungee cords and red feet"></div><p><b>Redesign</b>Hollow metal tube to cut the weight, and rubber feet</p></li></ol></div></section>
+
+<section class="work" id="experience"><div class="in"><h2>Experience</h2><div class="jobs"><i class="wire" aria-hidden="true"></i>
+<article id="job-ucf"><div><h3>Research &amp; Development Assistant</h3><p>University of Central Florida, Orlando<br>2026 to present</p></div><ul><li>Support faculty research and development projects within the Industrial Engineering department.</li><li>Collect and analyze research data using statistical methods, and assist with literature reviews and technical reports.</li></ul></article>
+<article id="job-orange"><div><h3>Industrial Engineering Intern</h3><p>Orange, Amman, Jordan<br>Jun to Aug 2026</p></div><ul><li>Trained across additive and subtractive manufacturing: FDM, resin and SLS 3D printing, laser cutting, CNC routing and precision milling.</li><li>Matched each part to the best fabrication method based on tolerance, material, surface finish, build time and cost.</li><li>Guided university students from CAD models to functional prototypes.</li><li>Troubleshot print failures, machine calibration and design-for-manufacturability issues.</li></ul></article>
+<article id="job-target"><div><h3>Supply Chain/Fulfillment Expert</h3><p>Target, Orlando<br>Aug 2025 to Feb 2026</p></div><ul><li>Picked, packed and staged online and drive-up orders in a high-volume workflow, meeting tight time standards with high accuracy.</li><li>Coordinated with team members to prioritize orders during peak hours.</li></ul></article>
+<article id="job-vivint"><div><h3>Sales Representative</h3><p>Vivint, Orlando<br>Jan to Apr 2025</p></div><ul><li>Delivered face-to-face sales presentations and collaborated in weekly strategy meetings.</li></ul></article>
+<article id="job-karvoy"><div><h3>Data Analyst</h3><p>Karvoy AI, Amman, Jordan<br>May to Aug 2024</p></div><ul><li>Cleaned, structured and analyzed large datasets to identify trends.</li><li>Built and optimized data models in Microsoft Excel.</li></ul></article>
+</div></div></section>
+
+<section class="know"><div class="in"><h2>Education and skills</h2>
+<div class="degree"><p class="uni">B.S. in Industrial Engineering</p><p>University of Central Florida, expected May 2029. GPA 3.3 / 4.0.</p></div>
+<div class="certs" id="certs"><div><b>Six Sigma</b>Yellow Belt and White Belt</div><div><b>SOLIDWORKS</b>Certified Associate (CSWA)</div><div><b>OSHA 10-Hour</b>General Industry</div></div>
+<dl><div><dt>Engineering and fabrication</dt><dd>SolidWorks and CAD, 3D printing (FDM, resin, SLS), laser cutting, CNC routing, precision milling, design for manufacturability</dd></div>
+<div><dt>Data and operations</dt><dd>Statistical analysis, data modeling, SQL, MATLAB, Excel, simulation software, process selection, inventory management</dd></div>
+<div><dt>Languages</dt><dd>English and Arabic, both native or bilingual</dd></div>
+<div><dt>Outside work</dt><dd>I love film, especially psychological thrillers that keep me guessing until the final scene, and I'm a huge fan of TV shows and anime. I'm passionate about basketball, padel, and electric guitar, and I love trivia, big questions, and learning new things.</dd></div></dl></div></section>
+
+<section class="end" id="contact"><div class="slab" id="slab"><h2>Let's talk</h2><p>Based in Orlando, open to relocating. U.S. citizen.</p>
+<div class="btns" id="talk"><a class="btn full" href="mailto:mjeneidi06@gmail.com">mjeneidi06@gmail.com</a><a class="btn" href="tel:+14076696646">(407) 669-6646</a><a class="btn" href="https://www.linkedin.com/in/malekjeneidi">LinkedIn</a><a class="btn" href="Malek_Jeneidi_Resume.pdf">Resume (PDF)</a></div></div></section>
+</main>
+<script id="line-data" type="application/json">[{"name": "Frame", "today": 70, "fixed": 82}, {"name": "Arms and motors", "today": 84, "fixed": 82}, {"name": "Wiring", "today": 96, "fixed": 74}, {"name": "Electronics", "today": 78, "fixed": 82}, {"name": "Camera", "today": 74, "fixed": 74}, {"name": "Software", "today": 66, "fixed": 78}, {"name": "Flight test", "today": 102, "fixed": 84}, {"name": "Inspect and pack", "today": 58, "fixed": 58}]</script>
+</body></html>
