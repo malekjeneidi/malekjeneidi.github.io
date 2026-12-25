@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the Cutoff • Warehouse dispatch lab</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f5f5ee;--ink:#112f2b;--a:#c8f570;--b:#f5b863;--hair:#d7dfd6;--muted:#51675f;--dark:#0c352f;--teal:#087159}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,a{color:inherit;touch-action:manipulation}button,input,select{font:inherit} button{cursor:pointer;border:0;background:none;padding:0;color:inherit}button:disabled{opacity:.3;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d28031;outline-offset:3px}
+main{width:min(1110px,92%);margin:auto;padding:24px 0 35px}
+header,.brand,.intro,.counter,.row,.legend,.modes button,.meter,.ch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #cad4cb;padding-bottom:17px}.brand{font-size:18px;font-weight:750;letter-spacing:-.5px}.mark{background:var(--ink);width:40px;height:34px;display:grid;place-items:center;border-radius:7px}
+.eyebrow,.tag,.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:11px;line-height:1.5;letter-spacing:1.1px;text-transform:uppercase;font-weight:600}
+.tag{color:var(--muted);letter-spacing:.8px}.intro{margin:27px 0 24px;gap:25px}h1,h2,p{margin:0}h1{font-size:clamp(30px,3.2vw,47px);line-height:1.07;letter-spacing:-.05em;font-weight:730;margin-bottom:10px}h2{font-size:20px;letter-spacing:-.55px;line-height:1.25}
+.intro p,.small{color:var(--muted)}.intro p{max-width:675px;font-size:16px}.capacity{flex:none}.counter{gap:18px;background:#fff;border:1px solid var(--hair);padding:5px;border-radius:10px;margin-top:6px}.counter button{background:#eff2eb;border-radius:6px;width:35px;height:34px;font-size:21px}.counter button:enabled:hover{background:var(--a)}#cap{min-width:65px;text-align:center;font-size:19px;font-weight:650}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.board,.compare,.pick{border-radius:16px;padding:24px 26px;background:white;border:1px solid var(--hair);min-width:0}
+.board{background:var(--dark);color:white;border-color:transparent;display:flex;flex-direction:column}
+.board .eyebrow{color:#c4d8d0}.board .row{align-items:flex-start}
+#total{font-weight:730;line-height:1;letter-spacing:-3px;font-size:60px;color:var(--a)}.of{font-size:23px;color:#c4d8d0;letter-spacing:-1px;font-weight:500}.big{margin-top:5px}
+#plan{color:var(--a);font-weight:600;font-size:13px;border:1px solid #517363;padding:4px 10px;border-radius:20px;text-align:center}
+.boxes{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:5px 4px;margin:22px 0 18px}
+.parcel{aspect-ratio:1.02;position:relative;background:#31554d;border-radius:3px;display:block;width:100%;color:#0c352f;border:1px solid transparent}
+.parcel:before{content:"";position:absolute;width:25%;height:38%;top:0;left:37%;background:var(--dark);opacity:.55}
+.parcel:after{content:"";position:absolute;width:31%;height:11%;bottom:14%;left:14%;background:var(--dark);opacity:.55}
+.parcel.done,.key.done{background:var(--a)}.parcel.part,.key.part{background:var(--b)}
+.parcel:hover,.parcel.selected{box-shadow:0 0 0 2px var(--dark),0 0 0 3px white}.legend{justify-content:flex-start;gap:19px;flex-wrap:wrap;font-size:13px;color:#e2efe9}.key{display:inline-block;width:9px;height:9px;background:#456c62;margin-right:7px;border-radius:2px}.legend b{color:white}
+#detail{font-size:13px;line-height:1.5;color:#e0eee7;min-height:42px;margin-top:auto;padding-top:14px;border-top:1px solid #386158}#detail strong{color:white}.spacer{min-height:17px}
+.compare,.pick{display:flex;flex-direction:column}.small{font-size:14px;margin-top:4px}.modes{display:grid;gap:5px;margin:14px 0}
+.modes button{border-radius:7px;font-weight:520;border:1px solid transparent;position:relative;isolation:isolate;overflow:hidden;font-size:14px;color:#29453c;padding:9px 13px;text-align:left;background:#f4f6f1}
+.fill{position:absolute;height:100%;left:0;z-index:-1;background:#e1ebe1}
+.modes button:hover{border-color:#98ac9d}.modes button[aria-pressed=true]{border-color:var(--teal);color:var(--dark);font-weight:690}.modes button[aria-pressed=true] .fill{background:#d2f3a3}
+.modes b{font-size:16px;line-height:1}.note{color:var(--muted);font-size:13px;line-height:1.48;margin-top:auto}.note strong{color:var(--teal)}
+.pick{margin-top:16px}.pick .row{align-items:flex-start}.meter{font-size:13px;font-weight:600;gap:16px}.link{color:#08644c;text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:13px}
+.batches{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:18px 0 14px}
+.batch{border:1px solid #cad6cc;border-radius:9px;padding:9px 8px;text-align:left;font-size:12px;line-height:1.65;color:var(--muted)}
+.batch:hover{border-color:var(--ink)}.batch[aria-pressed=true]{background:#e8f6dc;border-color:#719778;color:#19483b}.batch.selected{box-shadow:inset 0 -4px 0 #df8c2b}.ch{gap:2px;font-size:14px;font-weight:680;letter-spacing:-.4px;color:var(--ink);margin-bottom:5px}
+.check{border:1px solid #adbdaf;width:15px;height:15px;display:grid;place-items:center;border-radius:4px;font-size:11px;line-height:1}.batch[aria-pressed=true] .check{color:white;background:var(--teal);border:1px solid var(--teal)}
+#tip{color:#405e52;font-size:13px;line-height:1.5}.foot{margin:17px 3px 0;font-size:13px;color:var(--muted)}
+summary{cursor:pointer;color:var(--ink);font-weight:650;font-size:14px}details{padding-bottom:12px}.method{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:16px 0;line-height:1.55}details strong{color:var(--ink)}.source{border-top:1px solid var(--hair);padding-top:13px;font-size:12px}.source a{color:var(--ink)}
+@media(max-width:1030px){.batches{grid-template-columns:repeat(5,1fr)}.board,.compare,.pick{padding:20px}.boxes{gap:4px 3px}.batch{padding:8px 12px}}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.intro{align-items:flex-start}.intro p{font-size:14px}.boxes{gap:6px}.parcel{max-height:30px}.method{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:15px 0}.tag{font-size:9px;letter-spacing:0;max-width:135px;text-align:right}.brand{font-size:16px;gap:7px}.intro{display:block;margin:22px 0 15px}.capacity{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.counter{gap:6px;margin:0}.board,.compare,.pick{padding:17px}.boxes{gap:5px;grid-template-columns:repeat(12,minmax(0,1fr))}.legend{gap:10px;font-size:12px}.key{margin-right:4px}.batches{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.batch{padding:7px 10px;font-size:12px}.ch{margin-bottom:1px}.batch br{display:none}.batch br+span:before{content:" · "}.pick .row{display:block}.meter{margin-top:8px}.big{white-space:nowrap}#plan{font-size:12px}#total{font-size:48px}.of{font-size:20px}.eyebrow{font-size:10px}.source{font-size:11px}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070f'/%3E%3Cpath d='M7 25V13h5v12zm13 0v-9h5v9z' fill='%232f6dff'/%3E%3Cpath d='M13.500 25V7h5v18z' fill='%23ff8fcb'/%3E%3C/svg%3E"><style>.site-back{background:#05070f}.site-back a{display:inline-flex;align-items:center;min-height:32px;margin-left:max(3vw,calc(50vw - 715px));color:#c9d6fb;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-decoration:none}.site-back a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}@media print{.site-back{display:none}}</style></head>
+<body><div class="site-back"><a href="index.html">&larr;&nbsp; Project overview</a></div>
+<main>
+<header><div class="brand"><span class="mark"><svg width="29" height="21" viewBox="0 0 30 21" fill="none" aria-hidden="true"><path d="M2 15V3h16v12H2ZM18 7h5l5 5v3H18Z" stroke="#c8f570" stroke-width="1.8" stroke-linejoin="round"/><path stroke="#c8f570" stroke-width="1.8" d="M6 7h8M6 10h5"/><g fill="#c8f570" stroke="#112f2b" stroke-width="1.5"><circle cx="8" cy="16" r="3.5"/><circle cx="23" cy="16" r="3.5"/></g></svg></span>Beat the Cutoff</div><div class="tag">Footwear warehouse &nbsp; / &nbsp; 21 Sep 2023 &nbsp; 15:30</div></header>
+<div class="intro">
+<div><h1>Which orders make the truck?</h1>
+<p>Ten picking batches contain 24 units each. Nine orders span two batches. Choose which batches to finish before pickup. Only complete orders count.</p></div>
+<div class="capacity"><div class="eyebrow">Batch limit before pickup</div><div class="counter"><button id="less" aria-label="Decrease batch limit">−</button><span id="cap"></span><button id="more" aria-label="Increase batch limit">+</button></div></div>
+</div>
+<div class="grid">
+<section class="board" aria-label="Order status">
+<div class="row"><div><div class="eyebrow">Complete orders</div><div class="big" aria-live="polite"><span id="total"></span><span class="of"> / 69</span></div></div><span id="plan"></span></div>
+<div class="boxes" id="boxes"></div>
+<div class="legend"><span><i class="key done"></i>Complete <b id="done"></b></span><span><i class="key part"></i>Partial <b id="part"></b></span><span><i class="key"></i>Untouched <b id="left"></b></span></div>
+<div class="spacer"></div><div id="detail"></div>
+</section>
+<section class="compare"><h2>Compare picking rules</h2><p class="small">Select a rule to see which orders it completes.</p><div class="modes" id="modes"></div><p id="note" class="note"></p></section>
+</div>
+<section class="pick">
+<div class="row"><div><h2>Build your own plan</h2><p class="small">Deselect a batch, then choose a replacement. Each card shows the orders it touches and the bins it visits.</p></div><div class="meter"><span id="used"></span><button class="link" id="reset">Reset</button></div></div>
+<div class="batches" id="batches"></div>
+<div id="tip" role="status"></div>
+</section>
+<div class="foot">
+<details><summary>How the model works &nbsp; · &nbsp; Data and Python code</summary>
+<div class="method">
+<p><strong>Source.</strong> The full order file has 122,370 lines and 32,634 order IDs. Of these IDs, 4,024 span multiple waves. This case uses all 209 lines stamped 21 September 2023 at 15:30. We picked it because all ten waves have 24 units in both files. The timestamp records order creation. The source gives no carrier cutoff for this case.</p>
+<p><strong>Assumptions.</strong> Treat one existing wave as one indivisible batch. Assume equal time per batch, every order available at the start, no packing delay and equal priority. The capacity limit is hypothetical. The model counts fully picked orders. It cannot establish actual shipping performance or savings.</p>
+<p><strong>Scoring.</strong> An order counts only when all of its batches are selected. The first three rules sort by ascending ID, fewest distinct bins or most distinct orders, respectively. Ties go to lower batch IDs. Bin visits count unique storage codes within each batch that match the location file. They serve as a rough workload measure.</p>
+<p><strong>Exact search.</strong> The best plan checks every combination at the chosen limit. It maximizes completed orders, then minimizes bin visits, then partial orders, then uses the earliest IDs. Try reducing the capacity to six. The rule that touches the most orders ties the best score. The next experiment is to account for travel, packing and overdue orders on other dates.</p>
+</div>
+<button class="link" id="python">Download Python reproduction script</button> &nbsp;&nbsp; <button class="link" id="csv">Download case data (CSV)</button>
+</details>
+<p class="source">Illustrative dispatch scenario using data from Rodrigo Furlan de Assis (2024), <a href="https://data.mendeley.com/datasets/pf2w725pw3/1" target="_blank" rel="noreferrer">Order Picking Dataset from a Warehouse of a Footwear Manufacturing Company</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Filtered and grouped by order and batch.</p>
+</div>
+</main>
+<script>
+const data={"orders": {"121823": {"42363": 2}, "121822": {"42363": 2}, "121821": {"42363": 1}, "121820": {"42363": 1}, "121819": {"42363": 2}, "121818": {"42363": 10}, "121817": {"42363": 2}, "121816": {"42363": 4, "42362": 2}, "121815": {"42362": 3}, "121814": {"42362": 12}, "121813": {"42362": 2}, "121812": {"42362": 4}, "121811": {"42362": 1, "42361": 2}, "121810": {"42361": 4}, "121809": {"42361": 2}, "121808": {"42361": 2}, "121807": {"42361": 2}, "121806": {"42361": 2}, "121805": {"42361": 2}, "121804": {"42361": 2}, "121803": {"42361": 3}, "121802": {"42361": 2}, "121801": {"42361": 1, "42360": 1}, "121800": {"42360": 1}, "121799": {"42360": 15}, "121798": {"42360": 2}, "121797": {"42360": 3}, "121796": {"42360": 2, "42359": 1}, "121795": {"42359": 2}, "121794": {"42359": 2}, "121793": {"42359": 2}, "121792": {"42359": 2}, "121791": {"42359": 2}, "121790": {"42359": 2}, "121789": {"42359": 2}, "121788": {"42359": 3}, "121787": {"42359": 1}, "121786": {"42359": 3}, "121785": {"42359": 2, "42358": 7}, "121784": {"42358": 1}, "121783": {"42358": 2}, "121782": {"42358": 1}, "121781": {"42358": 2}, "121780": {"42358": 2}, "121779": {"42358": 2}, "121778": {"42358": 2}, "121777": {"42358": 4}, "121776": {"42358": 1, "42357": 1}, "121775": {"42357": 12}, "121774": {"42357": 2}, "121773": {"42357": 3}, "121772": {"42357": 6, "42356": 5}, "121771": {"42356": 7}, "121770": {"42356": 2}, "121769": {"42356": 5}, "121768": {"42356": 2}, "121767": {"42356": 3, "42355": 2}, "121766": {"42355": 6}, "121765": {"42355": 2}, "121764": {"42355": 2}, "121763": {"42355": 4}, "121762": {"42355": 5}, "121761": {"42355": 3, "42354": 8}, "121760": {"42354": 3}, "121759": {"42354": 2}, "121758": {"42354": 1}, "121757": {"42354": 6}, "121756": {"42354": 2}, "121755": {"42354": 2}}, "stops": {"42354": 11, "42355": 12, "42356": 15, "42357": 11, "42358": 9, "42359": 12, "42360": 13, "42361": 8, "42362": 14, "42363": 12}, "orderCount": 32634, "splitCount": 4024}, pythonSource="\"\"\"Beat the Cutoff | Reproduce the pilot case in Python 3.9+ (standard library).\nDownload version 1 from https://data.mendeley.com/datasets/pf2w725pw3/1\nExtract Customer_Order.csv, Picking_Wave.csv and Storage_Location.csv.\nRun  python3 replay.py path/to/folder  or run beside the three files.\nData by Rodrigo Furlan de Assis (2024). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/\nAdaptations are filtering, grouping by order and wave, and computing hypothetical schedules.\n\"\"\"\nimport csv\nimport sys\nfrom collections import Counter, defaultdict\nfrom itertools import combinations\nfrom pathlib import Path\n\nSTAMP = '21/09/2023 15:30'\n\n\ndef read_rows(folder, name, delimiter=';'):\n    with (Path(folder) / (name + '.csv')).open(encoding='utf-8-sig', newline='') as file:\n        records = csv.reader(file, delimiter=delimiter)\n        next(records)\n        for row in records:\n            yield [v.strip() for v in row]\n\n\ndef get_case(folder):\n    by_order, by_wave = defaultdict(set), defaultdict(set)\n    orders, total, picked = defaultdict(Counter), Counter(), Counter()\n    for cust, order, _, sku, size, qty, date, wave, worker in read_rows(folder, 'Customer_Order'):\n        by_order[order].add(wave)\n        by_wave[wave].add(date)\n        if date == STAMP:\n            total[wave] += int(qty)\n            orders[order][wave] += int(qty)\n    assert len(total) == 10 and len(orders) == 69 and set(total.values()) == {24}\n    assert all(by_order[o] == set(parts) for o, parts in orders.items())\n    assert all(by_wave[w] == {STAMP} for w in total)\n    known = {r[0] for r in read_rows(folder, 'Storage_Location', ',')}\n    locations = defaultdict(set)\n    for w, ref, size, qty, loc, worker in read_rows(folder, 'Picking_Wave'):\n        if w in total:\n            picked[w] += int(qty)\n            if loc in known:\n                locations[w].add(loc)\n    # Wave-level totals agree in this example. Do not assume that holds across the entire source.\n    assert picked == total\n    return dict(orders=orders, stops={w: len(locations[w]) for w in sorted(total)},\n                orderCount=len(by_order), splitCount=sum(len(v) > 1 for v in by_order.values()))\n\n\ndef benchmark(case, k=7):\n    stops = case['stops']\n    batches = sorted(stops)\n    orders = [set(o) for o in case['orders'].values()]\n\n    def score(plan):\n        chosen = set(plan)\n        complete = sum(parts <= chosen for parts in orders)\n        partial = sum(bool(parts & chosen) for parts in orders) - complete\n        return complete, partial, sum(stops[w] for w in chosen)\n\n    def rank(plan):\n        done, partial, visits = score(plan)\n        return -done, visits, partial, plan\n\n    # For the three simple rules, break all ties by ascending wave number.\n    most = sorted(batches, key=lambda w: -sum(w in parts for parts in orders))\n    fewest = sorted(batches, key=stops.get)\n    optimum = min(combinations(batches, k), key=rank)\n    for rule, plan in [('Batch ID', batches[:k]), ('Fewest locations', fewest[:k]),\n                       ('Most orders touched', most[:k]), ('Most complete orders', optimum)]:\n        done, partial, visits = score(plan)\n        print(f'{rule:22} {done} complete, {partial} partial, {visits} bin visits. Batches', *sorted(plan))\n\n\nif __name__ == '__main__':\n    case = get_case(sys.argv[1] if len(sys.argv) > 1 else '.')\n    print(case['splitCount'], 'of', case['orderCount'], 'order IDs span multiple waves.')\n    print(STAMP, '| Scenario only. Seven equal-capacity batches. No observed shipping cutoff.')\n    benchmark(case)\n";
+const el=id=>document.getElementById(id), set=(id,v)=>el(id).textContent=v;
+const ids=Object.keys(data.stops).sort(), orders=Object.entries(data.orders).map(([id,qty])=>({id,qty,needs:Object.keys(qty)}));
+const touched=w=>orders.filter(o=>o.needs.includes(w)).length;
+const labels=['Batch number order','Fewest bins first','Most orders touched first','Best combination'];
+const names=['Batch number','Fewest bins','Most touched','Best combination','Your plan'];
+let k=7, mode=0, chosen=[], selected=null, plans, checks;
+function status(o,p){let n=o.needs.filter(w=>p.includes(w)).length;return n===o.needs.length?'done':n?'part':'left'}
+function metric(p){
+ const m={done:0,part:0,left:0,visits:p.reduce((a,w)=>a+data.stops[w],0)};
+ for(const o of orders)m[status(o,p)]++;
+ return m;
+}
+function findPlans(){
+ let best=null,high=-Infinity;checks=0;
+ function visit(i,p){
+  if(p.length===k){
+   checks++;const s=metric(p),v=s.done*1000000-s.visits*100-s.part;
+   if(v>high){best=p;high=v}return;
+  }
+  for(let j=i;j<=ids.length-k+p.length;j++)visit(j+1,[...p,ids[j]]);
+ }
+ visit(0,[]);
+ plans=[ids.slice(0,k),[...ids].sort((a,b)=>data.stops[a]-data.stops[b]||a-b).slice(0,k),
+  [...ids].sort((a,b)=>touched(b)-touched(a)||a-b).slice(0,k),best];
+}
+function use(i){mode=i;chosen=[...plans[i]];selected=null;render()}
+function capacity(n){k=n;findPlans();use(mode===4?0:mode)}
+function toggle(w){
+ if(chosen.includes(w))chosen=chosen.filter(v=>v!==w);
+ else if(chosen.length<k)chosen.push(w);
+ else{set('tip','All '+k+' slots are full. Deselect a green batch to open a slot before adding batch '+w+'.');return}
+ mode=4;render()
+}
+function inspect(){
+ const order=orders.find(o=>o.id===selected);
+ for(const [i,b] of [...el('boxes').children].entries()){
+   b.classList.toggle('selected',orders[i].id===selected);b.setAttribute('aria-pressed',orders[i].id===selected);
+ }
+ for(const [i,b] of [...el('batches').children].entries())b.classList.toggle('selected',!!order&&order.needs.includes(ids[i]));
+ if(!order){el('detail').innerHTML='<strong>One box per order.</strong> Select a box to see its batches. An amber box needs another batch before it can ship.';return}
+ let needs=order.needs.map(w=>order.qty[w]+' '+(order.qty[w]===1?'unit':'units')+' in '+w+(chosen.includes(w)?' (picked)':' (waiting)'));
+ el('detail').innerHTML='<strong>Order #'+order.id+'</strong> &nbsp; '+needs.join(' &nbsp; + &nbsp; ')+'.';
+}
+function button(parent,label,click,cl){
+ const b=document.createElement('button');b.className=cl;b.setAttribute('aria-label',label);b.onclick=click;el(parent).append(b);return b
+}
+orders.forEach(o=>button('boxes','Order '+o.id,()=>{selected=selected===o.id?null:o.id;inspect()},'parcel'));
+labels.forEach((l,i)=>button('modes',l,()=>use(i),'rule'));
+ids.forEach(w=>button('batches','Batch '+w,()=>toggle(w),'batch'));
+function render(){
+ const m=metric(chosen), scores=plans.map(p=>metric(p).done), top=scores[3];
+ set('cap',k+' of 10');el('less').disabled=k<=1;el('more').disabled=k>=10;
+ set('plan',names[mode]);set('total',m.done);for(const p of ['done','part','left'])set(p,m[p]);
+ orders.forEach((o,i)=>{
+  const b=el('boxes').children[i],s=status(o,chosen);b.className='parcel '+s;
+  b.title='Order '+o.id+' • '+({done:'Complete',part:'Partial',left:'Untouched'})[s]+' • '+o.needs.join(' + ');
+  b.setAttribute('aria-label',b.title);
+ });
+ labels.forEach((l,i)=>{
+  const b=el('modes').children[i];b.setAttribute('aria-pressed',mode===i);
+  b.setAttribute('aria-label',l+', '+scores[i]+' complete orders');
+  b.innerHTML='<span class="fill" style="width:'+100*scores[i]/69+'%"></span><span>'+l+'</span><b>'+scores[i]+'</b>';
+ });
+ const delta=top-scores[0], edge=top-Math.max(...scores.slice(0,3));
+ el('note').innerHTML='<strong>'+checks+' '+(checks===1?'plan':'plans')+' checked.</strong> '+(delta===0?'All rules finish the same number of orders.':'The best plan completes '+delta+' more '+(delta===1?'order':'orders')+' than batch number order. '+(edge===0?'A simpler rule ties it.':'It beats the strongest simple rule by '+edge+'.'));
+ set('used',chosen.length+' / '+k+' selected');
+ ids.forEach((w,i)=>{
+   const b=el('batches').children[i],on=chosen.includes(w);
+   b.setAttribute('aria-pressed',on);b.setAttribute('aria-label','Batch '+w+', '+touched(w)+' orders, '+data.stops[w]+' bins');
+   b.innerHTML='<span class="ch">'+w+'<span class="check">'+(on?'✓':'')+'</span></span>'+touched(w)+' orders<br><span>'+data.stops[w]+' bins</span>';
+ });
+ let advice=chosen.length<k?(k-chosen.length)+' open '+(k-chosen.length===1?'slot.':'slots.'):m.done===top?'This plan reaches the maximum number of complete orders.':(top-m.done)+' more '+(top-m.done===1?'order is':'orders are')+' possible at this limit.';
+ if(mode===2&&k===7)advice='Try replacing 42356 with 42360. Both touch six orders, but only one completes orders 121796 and 121801.';
+ el('tip').innerHTML='<strong>'+chosen.length*24+' units &nbsp; · &nbsp; '+m.visits+' bin visits</strong> &nbsp; '+advice;
+ inspect()
+}
+el('less').onclick=()=>capacity(k-1);el('more').onclick=()=>capacity(k+1);
+el('reset').onclick=()=>{mode=0;capacity(7)};
+function download(name,type,contents){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([contents],{type}));link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+el('python').onclick=()=>download('replay.py','text/plain',pythonSource);
+el('csv').onclick=()=>download('cutoff-case.csv','text/csv',['order_id,batch_id,units_in_batch,distinct_bins_for_whole_batch,source,license',...orders.flatMap(o=>o.needs.map(w=>[o.id,w,o.qty[w],data.stops[w],'Rodrigo Furlan de Assis (2024) doi.org/10.17632/pf2w725pw3.1 (aggregated)','CC BY 4.0 https://creativecommons.org/licenses/by/4.0/'].join(',')))].join('\r\n'));
+capacity(7)
+</script></body></html>
