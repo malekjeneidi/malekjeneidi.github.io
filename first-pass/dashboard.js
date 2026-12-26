@@ -37,7 +37,7 @@
     dates(g, w, h)
   }
   const ticks = [0, 250, 500, 750, 1000, 1250, 1500]
-  const dates = (g, w, h) => ticks.forEach((i, k) => { if (w < 560 && k % 2) return; text(g, dateOf(i), X(i, w), h - 5, i ? 'center' : 'left') })
+  const dates = (g, w, h) => ticks.forEach((i, k) => { if (w < 560 && k % 2) return; text(g, dateOf(i), X(i, w) > w - 34 ? w - 2 : X(i, w), h - 5, X(i, w) > w - 34 ? 'right' : i ? 'center' : 'left') })
   const edge = [0]; D.weeks.forEach((d, i) => edge.push(edge[i] + d.units))
   function weeks() {
     const [g, w, h] = fit('weeks'), T = 8, B = 24, max = .48, Y = v => h - B - v / max * (h - T - B)
@@ -69,7 +69,7 @@
     const s = S.sensors[st.sensor], [g, w, h] = fit('one'), B = 24, T = 10, z = s.z.map(v => v == null ? null : clamp(v, -32, 32)), m = Math.max(9, ...z.map(v => Math.abs(v || 0))) * 1.08, Y = v => T + (1 - (v + m) / (2 * m)) * (h - T - B), P = i => X(Math.min(i * 25 + 12.5, N - 21), w)
     g.fillStyle = 'rgba(58,114,242,.16)'; g.fillRect(X(400, w), Y(s.lim), X(N, w) - X(400, w), Y(-s.lim) - Y(s.lim)); g.fillStyle = 'rgba(95,139,238,.06)'; g.fillRect(L, T, X(400, w) - L, h - T - B)
     g.fillStyle = '#2b3a6c'; g.fillRect(L, Y(0), w - L - R, 1); for (const v of [s.lim, -s.lim]) { g.fillStyle = '#7fa6ff'; g.fillRect(X(400, w), Y(v), X(N, w) - X(400, w), 1) }
-    text(g, 'Upper limit', X(400, w) + 8, Y(s.lim) - 8); text(g, 'Lower limit', X(400, w) + 8, Y(-s.lim) + 18); text(g, '0', L - 10, Y(0) + 5, 'right'); text(g, '+' + s.lim.toFixed(1), L - 6, Y(s.lim) + 5, 'right'); text(g, '−' + s.lim.toFixed(1), L - 6, Y(-s.lim) + 5, 'right')
+    text(g, 'Outside the band counts as a move', X(400, w) + 8, Y(-s.lim) + 18); text(g, '0', L - 10, Y(0) + 5, 'right'); text(g, '+' + s.lim.toFixed(1), L - 6, Y(s.lim) + 5, 'right'); text(g, '−' + s.lim.toFixed(1), L - 6, Y(-s.lim) + 5, 'right')
     g.strokeStyle = '#8fb1ff'; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); let on = false; z.forEach((v, i) => { if (v == null) { on = false; return } on ? g.lineTo(P(i), Y(v)) : g.moveTo(P(i), Y(v)); on = true }); g.stroke()
     z.forEach((v, i) => { if (v != null && i > 15 && Math.abs(v) > s.lim) { g.beginPath(); g.arc(P(i), Y(v), 5, 0, 7); g.fillStyle = '#ff9ad4'; g.fill(); g.strokeStyle = '#070b18'; g.lineWidth = 2; g.stroke() } })
     dates(g, w, h); $('sName').textContent = 'Sensor ' + st.sensor

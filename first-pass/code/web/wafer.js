@@ -22,7 +22,7 @@ function start() {
   const key = new THREE.DirectionalLight('#dfe8ff', 1.5); key.position.set(-30, 60, 70); scene.add(key)
 
   // Tiles
-  const geo = new RoundedBoxGeometry(.88, .88, .3, 2, .07), aFail = new THREE.InstancedBufferAttribute(new Float32Array(fail), 1), aDim = new THREE.InstancedBufferAttribute(new Float32Array(N), 1)
+  const geo = new RoundedBoxGeometry(.88, .88, .3, innerWidth < 900 ? 1 : 2, .07), aFail = new THREE.InstancedBufferAttribute(new Float32Array(fail), 1), aDim = new THREE.InstancedBufferAttribute(new Float32Array(N), 1)
   aDim.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aFail', aFail); geo.setAttribute('aDim', aDim)
   const mat = new THREE.MeshPhysicalMaterial({ color: '#a9b6e6', metalness: .9, roughness: .3, iridescence: 1, iridescenceIOR: 1.9, iridescenceThicknessRange: [260, 260], envMapIntensity: 1.25 })
   const pulse = { value: 1 }, sheen = { value: new THREE.Vector4(1, 0, 25, 0) }   // wafer amount, light angle, radius, sweep
