@@ -1,0 +1,8 @@
+model,shuffled_auc,choose_auc,later_auc,later_low,later_high,later_caught,later_checked,chosen
+"Logistic regression, 30 sensors",0.706,0.656,0.573,0.46,0.68,12,113,False
+"Logistic regression, all sensors",0.69,0.582,0.671,0.598,0.746,13,113,False
+Random forest,0.744,0.578,0.606,0.499,0.708,9,113,False
+Gradient boosting,0.734,0.662,0.524,0.408,0.63,7,113,True
+"Logistic regression, drift removed",0.63,0.633,0.526,0.415,0.621,6,113,False
+"Random forest, drift removed",0.653,0.603,0.538,0.445,0.644,8,113,False
+"Unusual-unit score, no labels",0.577,0.498,0.548,0.434,0.655,6,113,False
