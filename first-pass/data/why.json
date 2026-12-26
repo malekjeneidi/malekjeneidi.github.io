@@ -1,0 +1,21 @@
+{
+ "shuffled_auc": 0.7337101699657218,
+ "clock_only_auc": 0.6653216458244744,
+ "shuffled_auc_same_period": 0.6641345820326049,
+ "first400_vs_last567_auc": 0.999424778761062,
+ "later_units_shuffled_auc": 0.6096988658584278,
+ "later_units_real_auc": 0.5244427062964412,
+ "later_units_caught_shuffled": [
+  10,
+  9,
+  12
+ ],
+ "later_units_caught_real": 7,
+ "checked": 113,
+ "all_units_caught_shuffled": [
+  50,
+  52,
+  53
+ ],
+ "all_units_checked": 313
+}

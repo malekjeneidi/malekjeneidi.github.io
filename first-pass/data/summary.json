@@ -20,18 +20,20 @@
  "csp_caught_units": 6.4525,
  "breakeven_all_or_random": 20.25,
  "breakeven_model": 16.142857142857142,
+ "fail_rate_low": 0.03438448781097278,
+ "fail_rate_high": 0.0704457726685675,
  "units_to_prove_auc": {
   "0.6": {
-   "failures": 72,
-   "units": 1085
+   "failures": 71,
+   "units": 1438
   },
   "0.65": {
    "failures": 32,
-   "units": 482
+   "units": 648
   },
   "0.7": {
    "failures": 18,
-   "units": 271
+   "units": 364
   }
  }
 }

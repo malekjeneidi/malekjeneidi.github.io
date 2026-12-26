@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Pass, a factory quality study by Malek Jeneidi</title>
+<meta name="description" content="1,567 units came off a real chip factory line and 104 failed the final test. Could 590 sensors have warned someone in time? A Six Sigma quality study by Malek Jeneidi.">
+<meta name="theme-color" content="#05070f">
+<link rel="canonical" href="https://malekjeneidi.github.io/first-pass/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Malek Jeneidi"><meta property="og:url" content="https://malekjeneidi.github.io/first-pass/index.html">
+<meta property="og:title" content="First Pass"><meta property="og:description" content="1,567 units, 590 sensors, 104 failures. Could the sensors have warned someone in time?">
+<meta property="og:image" content="https://malekjeneidi.github.io/first-pass/preview.jpg"><meta property="og:image:alt" content="A silicon wafer made of 1,567 tiles, with the failed units glowing pink">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070f'/%3E%3Cpath d='M7 25V13h5v12zm13 0v-9h5v9z' fill='%232f6dff'/%3E%3Cpath d='M13.500 25V7h5v18z' fill='%23ff8fcb'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.className='js'</script>
+<script defer src="data.js"></script><script defer src="sensors.js"></script><script defer src="wafer.js"></script><script defer src="page.js"></script>
+</head><body>
+<a class="skip" href="#why">Skip the 3D story</a>
+<nav aria-label="Portfolio"><a href="../index.html">Malek Jeneidi</a><a href="../index.html#all-projects">All projects</a></nav>
+<main>
+<div class="story"><div class="pin"><canvas id="wafer" aria-hidden="true"></canvas><div id="marks" aria-hidden="true"></div>
+<header class="step hero"><h1>First Pass</h1><p class="lead">1,567 units came off a real chip factory line. 104 failed the final test. Could 590 sensors have warned someone in time?</p><div class="btns"><a class="btn full" href="dashboard.html">Open the dashboard</a><a class="btn" href="case-study.pdf" target="_blank" rel="noopener">One-page summary</a></div><p class="cue">Scroll to follow the units</p></header>
+<section class="step"><h2>Every tile is one real unit</h2><p class="lead">The oldest sits in the middle and the newest at the edge. The <em>pink</em> ones failed. They crowd the middle, so whatever went wrong was worse early on.</p></section>
+<section class="step top"><h2>Around August 21, something changed</h2><p class="lead">Before then, <b>14.2%</b> of units failed. After it, <b>4.3%</b>. Each tower is one week, with its failures at the bottom.</p></section>
+<section class="step"><h2>The usual test says an alarm works</h2><p class="lead">I trained a model to rank units by risk, and tested it the common way, with old and new units shuffled together. Check the riskiest 20% and you catch <b>50 of 104</b> failures.</p></section>
+<section class="step"><h2>Then I tested it on units that came later</h2><p class="lead">Trained only on the past, the same model catches <b>7 of 28</b>. Picking units out of a hat would catch five or six.</p><p class="lead">In a real factory, later units are the only kind there are.</p></section>
+</div></div>
+
+<section class="two" id="why"><div><h2>A calendar almost passed the same test</h2>
+<p class="lead">I built a second “alarm” that ignores all 590 sensors and only looks at the date. In the usual test it scored <b>67%</b>. The real model scored 73%.</p>
+<p class="lead">Shuffling puts August units next to September units, so a model can do well by working out when a unit was made. The sensors give that away: they tell the first 400 units from the last 567 almost perfectly.</p></div>
+<div><h3>How often each alarm ranks a failing unit above a good one</h3><div class="dots" id="auc"></div>
+<p class="fine">50% is a coin flip. With only 28 failures in the later units, the true score there could be anywhere from 41% to 63%.</p></div></section>
+
+<section id="pay"><h2>So when is checking worth it?</h2>
+<p class="lead">Without a working alarm, the best plan is all or nothing. It depends on one number: how much a missed failure costs compared with a check.</p>
+<div class="game"><div class="ask"><label for="ratio">One missed failure costs as much as</label><output id="ratioOut" for="ratio"><b>12</b> checks</output>
+<input type="range" id="ratio" min="2" max="40" step="1" value="12"><div class="ends" aria-hidden="true"><span>2</span><span>40</span></div>
+<div class="verdict" aria-live="polite"><h3 id="verdict"></h3><p id="because"></p></div></div>
+<div class="board"><h3>Gain or loss for every 100 units</h3><p class="fine">Measured in checks, on units 1,001 to 1,567</p><div id="payChart"></div></div></div>
+<p class="fine">Assumes a check always finds the failure. At the later failure rate, 1 unit in 20, checking everything breaks even at about 20. That rate is uncertain, so the true break-even could be 14 to 29.</p></section>
+
+<section><h2>Nine sensors really moved</h2>
+<div class="intro"><p class="lead">Put ordinary control limits on every sensor and 97% of later units set off an alarm. Nobody would trust that screen for long.</p>
+<p class="lead">So I widened the limits until all 432 charts together had a 5% chance of one false alarm. Nine sensors still crossed them.</p></div>
+<div class="plot"><div id="moves"></div></div>
+<p class="fine">Each point is the middle reading of 25 units in a row, on a squeezed scale so the big jumps fit. <em>Pink</em> means outside the limits. The first 400 units set what counts as normal, so these charts can’t see a move before August 22, or explain what changed around August 21. Sensor names are hidden in the public data.</p></section>
+
+<section class="two"><div><h2>A bad week isn’t always an alarm</h2>
+<p class="lead">In the week of September 29, failures jumped from 2.4% to 8.9%. It looks like an emergency.</p>
+<p class="lead">The control chart says to wait. In a week of 169 units, a rate up to 9.5% is still inside the limits, so the rule is to keep watching, not to stop the line. The next two weeks came back down.</p></div>
+<div><h3>Units that failed, by week</h3><div id="pchart"></div><p class="fine">The shaded band is what chance alone allows. Limits restart after the August 21 change.</p></div></section>
+
+<section><h2>What I would tell the factory</h2>
+<ol class="dmaic">
+<li><b>Define</b><p>6.6% of units fail. That is 66,369 per million, or a sigma level of 3.0.</p></li>
+<li><b>Measure</b><p>Drop the dead weight first. 116 sensors never change and 28 are mostly blank, which leaves 446 of 590.</p></li>
+<li><b>Analyze</b><p>Find out what happened around August 21. Failures fell by more than two thirds, and nothing in the data says why.</p></li>
+<li><b>Improve</b><p>Don’t install the alarm. Check every unit if a miss costs over 20 checks, and none if it costs less.</p></li>
+<li><b>Control</b><p>Chart yield every week. Run any new alarm silently first, for about 1,440 units or ten weeks, before anyone acts on it.</p></li></ol>
+<p class="fine">This is a study of public data. Nothing was changed at the factory, so Improve and Control are recommendations.</p></section>
+
+<section id="evidence"><h2>Check the work</h2><ul class="files">
+<li><a href="dashboard.html"><b>Dashboard</b><span>Replay the factory week by week and set your own inspection level</span><small>Interactive</small></a></li>
+<li><a href="case-study.pdf" target="_blank" rel="noopener"><b>One-page summary</b><span>The problem, the result and the recommendation</span><small>PDF, 1 page</small></a></li>
+<li><a href="quality-cost-model.xlsx" download><b>Cost model</b><span>Change the costs and see which inspection plan wins</span><small>Excel</small></a></li>
+<li><a href="methods.html"><b>Methods and limits</b><span>Rules set in advance, every model tried, and what this can’t show</span><small>Web page</small></a></li>
+<li><a href="https://github.com/malekjeneidi/malekjeneidi.github.io/tree/main/first-pass/code" target="_blank" rel="noopener"><b>Code</b><span>SQL for the data, Python for the models, R for the control charts</span><small>GitHub</small></a></li></ul></section>
+
+<section class="limits"><h3>Data and assumptions</h3><div>
+<p>The units, sensor readings and test results are real, recorded from July to October 2008. The factory isn’t named, and the data doesn’t say what the units look like. The wafer is just how I drew them.</p>
+<p>This is an independent study with no connection to the factory. Costs are assumptions you can change.</p>
+<p class="fine">Data: McCann, M. and Johnston, A. (2008), <a href="https://doi.org/10.24432/C54305" target="_blank" rel="noopener">SECOM</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Python, scikit-learn, SQL, R, Excel, JavaScript and Three.js. Built with AI assistance.</p></div></section>
+</main>
+<footer><h3>Run the line yourself.</h3><div class="btns"><a class="btn full" href="dashboard.html">Open the dashboard</a><a class="btn" href="../index.html#all-projects">All projects</a></div></footer>
+<div id="tip" hidden></div>
+</body></html>

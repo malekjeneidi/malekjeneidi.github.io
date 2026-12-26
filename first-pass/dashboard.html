@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Pass dashboard | Malek Jeneidi</title>
+<meta name="description" content="1,567 units came off a real chip factory line and 104 failed the final test. Could 590 sensors have warned someone in time? A Six Sigma quality study by Malek Jeneidi.">
+<meta name="theme-color" content="#05070f">
+<link rel="canonical" href="https://malekjeneidi.github.io/first-pass/dashboard.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Malek Jeneidi"><meta property="og:url" content="https://malekjeneidi.github.io/first-pass/dashboard.html">
+<meta property="og:title" content="First Pass"><meta property="og:description" content="1,567 units, 590 sensors, 104 failures. Could the sensors have warned someone in time?">
+<meta property="og:image" content="https://malekjeneidi.github.io/first-pass/preview.jpg"><meta property="og:image:alt" content="A silicon wafer made of 1,567 tiles, with the failed units glowing pink">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070f'/%3E%3Cpath d='M7 25V13h5v12zm13 0v-9h5v9z' fill='%232f6dff'/%3E%3Cpath d='M13.500 25V7h5v18z' fill='%23ff8fcb'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="dashboard.css">
+<script defer src="data.js"></script><script defer src="sensors.js"></script><script defer src="dashboard.js"></script>
+</head><body class="dash">
+<nav aria-label="Portfolio"><a href="index.html">First Pass</a><a href="../index.html#all-projects">All projects</a></nav>
+<main>
+<header><h1>Factory replay</h1><p class="lead">1,567 real units in the order they were tested, from July to October 2008. Press play, choose how many to check, and see what gets caught.</p></header>
+
+<section class="panel" id="replay" aria-label="Replay">
+<div class="bar1"><button class="btn full" id="play" type="button">Play</button>
+<label class="scrub"><span class="hide">Unit</span><input type="range" id="time" min="1" max="1567" value="1567"></label><output id="when"></output></div>
+<div class="tiles" id="tiles"></div>
+<div class="setup"><label>Units to check<output id="shareOut"></output><input type="range" id="share" min="0" max="100" step="5" value="20"></label>
+<label>Who picks them<select id="model"></select></label>
+<label>One check costs<span class="money"><i>$</i><input type="number" id="cCheck" min="1" max="100000" value="50" inputmode="numeric"></span></label>
+<label>One missed failure costs<span class="money"><i>$</i><input type="number" id="cMiss" min="1" max="1000000" value="600" inputmode="numeric"></span></label></div>
+<p class="note" id="modelNote"></p>
+
+<div class="track"><div class="cap"><h2>Units, ranked by risk</h2><ul class="key"><li><i class="k ok"></i>Passed</li><li><i class="k hit"></i>Failed, caught</li><li><i class="k miss"></i>Failed, missed</li><li><i class="k zone"></i>Checked</li></ul></div>
+<p>Higher means the model calls it riskier. A working alarm would pull the pink dots to the top. The first 400 units have no ranking, so their height means nothing.</p><canvas id="river" role="img" aria-label="Every unit in test order, placed by its risk rank"></canvas></div>
+<div class="track"><div class="cap"><h2>Failures each week</h2><ul class="key"><li><i class="k line"></i>Units that failed</li><li><i class="k band"></i>What chance allows</li></ul></div><canvas id="weeks" role="img" aria-label="Weekly failure rate with control limits"></canvas></div>
+<div class="track"><div class="cap"><h2>432 sensors, drifting</h2><ul class="key"><li><i class="k lo"></i>Below normal</li><li><i class="k hi2"></i>Above normal</li></ul></div>
+<p>Each row is a sensor, sorted by where it ended up. Select a row to open its chart below.</p><canvas id="heat" tabindex="0" role="img" aria-label="Heat map of 432 sensors over time. Use the arrow keys to choose a sensor."></canvas></div>
+</section>
+
+<div class="pair">
+<section class="panel"><h2>What each plan costs</h2><p>All 567 later units, counting checks and missed failures</p><div id="cost"></div><p class="note" id="costNote"></p></section>
+<section class="panel"><div class="cap"><h2 id="sName"></h2><label class="pick">Sensor<select id="sensor"></select></label></div><p id="sNote"></p><canvas id="one" role="img" aria-label="Control chart for one sensor"></canvas></section></div>
+
+<section class="panel"><h2>Seven models, one honest test</h2><p>How often each ranks a failing unit above a good one. 50% is a coin flip. Lines show the range the later score could really be in.</p>
+<ul class="key"><li><i class="k ring"></i>Usual shuffled test</li><li><i class="k dot"></i>Units that came later</li></ul><div id="models"></div>
+<p class="note">Gradient boosting was picked in advance, by rules that only used units 401 to 1,000. Logistic regression with all sensors did best on the later units, but that is only clear after seeing the answers. Trusting it would need a new test on new units.</p>
+<details><summary>Show the numbers as a table</summary><div class="scroll"><table id="table"></table></div></details></section>
+
+<p class="fine">Data: McCann and Johnston (2008), <a href="https://doi.org/10.24432/C54305" target="_blank" rel="noopener">SECOM</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Costs are assumptions. A check is assumed to always find the failure. Built with AI assistance.</p>
+</main>
+<footer><h3>See how it was done.</h3><div class="btns"><a class="btn full" href="index.html">The full story</a><a class="btn" href="methods.html">Methods and limits</a></div></footer>
+<div id="tip" hidden></div>
+</body></html>

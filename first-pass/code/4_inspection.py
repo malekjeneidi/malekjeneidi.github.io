@@ -15,7 +15,7 @@ Rules set before looking at results:
 import json
 from pathlib import Path
 import numpy as np, pandas as pd
-from scipy.stats import norm
+from scipy.stats import binomtest, norm
 
 DATA = Path(__file__).parent.parent / "data"
 SPLIT, BUDGET = 1000, .20
@@ -63,13 +63,14 @@ def main():
     # Yield in Six Sigma terms, one chance to fail per unit
     r = y.mean(); fails = int(y.sum())
     sc = pd.read_csv(DATA / "model_comparison.csv"); m = sc[sc.chosen].iloc[0]
+    lo, hi = binomtest(int(b.sum()), len(b)).proportion_ci(method="wilson")
     out = {"units": len(y), "failures": fails, "yield": 1 - r, "dpmo": r * 1e6, "sigma_level": norm.ppf(1 - r) + 1.5,
            "test_units": len(b), "test_failures": int(b.sum()), "test_fail_rate": b.mean(),
            "model": m.model, "model_checked": int(m.later_checked), "model_caught": int(m.later_caught),
            "csp_i": i, "csp_f": f, "csp_checked": s.mean(), "csp_caught": h.mean(), "csp_gain": gain, "csp_p": p,
            "csp_checked_units": s.mean() * len(b), "csp_caught_units": h.mean() * b.sum(),
            "breakeven_all_or_random": 1 / b.mean(), "breakeven_model": m.later_checked / m.later_caught,
-           "units_to_prove_auc": {str(k): dict(zip(("failures", "units"), units_for_auc(k, r))) for k in (.60, .65, .70)}}
+           "fail_rate_low": lo, "fail_rate_high": hi, "units_to_prove_auc": {str(k): dict(zip(("failures", "units"), units_for_auc(k, b.mean()))) for k in (.60, .65, .70)}}
     (DATA / "summary.json").write_text(json.dumps(out, indent=1, default=float) + "\n"); print(json.dumps(out, indent=1, default=float))
 
 
