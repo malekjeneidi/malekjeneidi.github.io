@@ -1,0 +1,5 @@
+"baseline_from","baseline_rate","limit_better","limit_worse","false_alarm_better","false_alarm_worse","units_to_see_halving","units_to_see_doubling"
+1,0.145,3.662,4.182,1505,1476,118.1,51.8
+246,0.09,3.219,3.692,1540,1505,169.3,75.76
+563,0.03,2.271,2.688,1474,1542,334.8,167
+1243,0.08,3.095,3.578,1489,1546,181.5,84.92

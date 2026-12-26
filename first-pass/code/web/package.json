@@ -1,1 +1,1 @@
-{"private":true,"description":"Builds ../../wafer.js, the 3D scene on the project page","scripts":{"build":"esbuild wafer.js --bundle --minify --format=iife --outfile=../../wafer.js"},"dependencies":{"three":"0.170.0"},"devDependencies":{"esbuild":"0.24.0"}}
+{"private":true,"description":"Builds story.js and run.js, the two 3D scenes","scripts":{"build":"esbuild story.js run.js --bundle --minify --format=iife --outdir=../.."},"dependencies":{"three":"0.170.0"},"devDependencies":{"esbuild":"0.24.0"}}

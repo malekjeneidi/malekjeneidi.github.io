@@ -1,0 +1,78 @@
+<main>
+<div class="story"><div class="pin"><canvas id="scene" aria-hidden="true"></canvas><div id="marks" aria-hidden="true"></div>
+<header class="step hero"><h1>First Pass</h1><p class="lead">The chips in your phone have to pass a final test. On this real factory line, 104 of 1,567 units didn’t. With 590 sensors watching, could anyone have seen them coming?</p><div class="btns"><a class="btn full" href="run.html">Run the line yourself</a><a class="btn" href="dashboard.html">Open the dashboard</a></div><p class="cue">Scroll to follow the units</p></header>
+<section class="step"><h2>Every tile is one real unit</h2><p class="lead">The oldest sits in the middle, the newest at the edge. The <em>red</em> ones failed, about 1 in 15. They crowd the middle, so whatever went wrong was worse early on.</p></section>
+<section class="step wide"><h2>Around August 21, something changed</h2><p class="lead">Before then, <b>14.2%</b> of units failed. Since then, <b>4.3%</b>. Each tower is one week, with its failures at the bottom.</p></section>
+<section class="step"><h2>The sensors saw it too</h2><p class="lead">Here each unit sits near the ones with the most similar sensor readings. Nothing told the map the date. Yet old units (dark) and new units (gold) drift apart.</p><p class="lead">This was not one steady process. It kept moving.</p></section>
+<section class="step"><h2>The usual test says an alarm works</h2><p class="lead">I trained a model to rank units by risk, and tested it the common way, with old and new units shuffled together. Check the riskiest 20% and you catch <b>50 of 104</b> failures.</p></section>
+<section class="step"><h2>Then I tested it on units that came later</h2><p class="lead">Trained only on the past, the same model catches <b>7 of 28</b>. Picking units out of a hat would catch five or six.</p><p class="lead">In a real factory, later units are the only kind there are.</p></section>
+<section class="step"><h2>A calendar scored this in the usual test</h2><p class="lead">I built a fake alarm that ignores every sensor and only knows the date. It scored <b>67%</b>. The real model scored 73%.</p><p class="lead">Much of that “good” model had just learned when each unit was made.</p></section>
+<div id="dots"></div></div></div>
+
+<section class="band two" id="why"><div><h2>The test was the problem</h2>
+<p class="lead">Shuffling puts August units next to September units. A model can then do well by working out <b>when</b> a unit was made, and the sensors give that away.</p>
+<p class="lead">They tell the first 400 units from the last 567 almost perfectly.</p></div>
+<div><h3>How often each alarm ranks a failing unit above a good one</h3><div class="rate" id="auc"></div>
+<p class="fine">50% is a coin flip. The later units include only 28 failures, so the true score there could be anywhere from 41% to 63%. The thin line shows that range.</p></div></section>
+
+<section id="real"><h2>This trap is everywhere</h2>
+<p class="lead">Think of a student who gets the real exam mixed into the practice questions. The practice score looks great and means nothing. It has cost real companies and hospitals.</p>
+<ul class="cases">
+<li><b>$304 million</b><h3>Zillow and house prices</h3><p>Zillow bought homes using price forecasts. In 2021 prices moved in ways it hadn’t predicted. It wrote down $304 million in one quarter and closed the business.</p><a href="https://www.cbsnews.com/news/zillow-layoffs-closing-zillow-offers-selling-homes" target="_blank" rel="noopener">CBS News</a></li>
+<li><b>76–83% to 63%</b><h3>A hospital sepsis alarm</h3><p>A warning tool for a deadly infection scored 76 to 83% by its maker’s numbers. Tested at another hospital, it scored 63% and missed two of every three cases.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233" target="_blank" rel="noopener">JAMA Internal Medicine, 2021</a></li>
+<li><b>Wrong clue</b><h3>AI that read COVID X-rays</h3><p>Some models weren’t reading lungs. They picked up text on the image and how the patient was positioned, much as my model picked up the date.</p><a href="https://news.cs.washington.edu/2021/06/01/allen-school-researchers-discover-medical-ai-models-rely-on-shortcuts-that-could-lead-to-misdiagnosis-of-covid-19-and-other-diseases" target="_blank" rel="noopener">University of Washington, 2021</a></li></ul>
+<p class="fine">Each case had its own causes. What they share: the score that looked good came from conditions that didn’t match real use.</p></section>
+
+<section><h2>Don’t take my word for it</h2><p class="lead">The same 1,567 units run all three of these, live in your browser.</p>
+<div class="doors"><a href="run.html"><img src="door-run.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><div><h3>Run the line</h3><p>Four real weeks. Ship it, trust the alarm or check everything. Your plan is ranked against all 81.</p></div></a>
+<a href="lab.html"><img src="door-lab.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><div><h3>Train an alarm</h3><p>Build your own model on real sensor data and see if it survives the test mine failed.</p></div></a>
+<a href="dashboard.html"><img src="door-dash.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><div><h3>Open the dashboard</h3><p>Replay the factory unit by unit and watch 432 sensors drift.</p></div></a></div></section>
+
+<section id="pay"><h2>So when is checking worth it?</h2>
+<p class="lead">Without a proven alarm, the best plan is all or nothing. It depends on one number: how much a missed failure costs compared with a check.</p>
+<div class="game"><div class="ask"><label for="ratio">One missed failure costs as much as</label><output id="ratioOut" for="ratio"><b>12</b> checks</output>
+<input type="range" id="ratio" min="2" max="40" step="1" value="12"><div class="ends" aria-hidden="true"><span>2</span><span>40</span></div>
+<div class="verdict" aria-live="polite"><h3 id="verdict"></h3><p id="because"></p></div></div>
+<div class="board"><h3>Chance that checking everything pays</h3><p class="fine">Based on 28 failures in the last 567 units</p><div id="payChart"></div></div></div>
+<p class="fine">Assumes a check always finds the failure. Below about 15 checks, shipping is the safe choice. Above about 28, checking is. In between, the data can’t settle it, and more units would.</p></section>
+
+<section><h2>The same math, in your house</h2><p class="lead">Say 1 in 20 is faulty, like this factory’s later units. You make 1,000. Do you check them all?</p>
+<div class="goods" id="goods"></div>
+<p class="fine">Costs are made-up round numbers to show how the rule works. For anything that protects a life, money isn’t the only reason to check.</p></section>
+
+<section class="two"><div><h2>Two charts, two answers</h2>
+<p class="lead">In the week of September 29, failures jumped from 2.4% to 8.9%. Is that an emergency?</p>
+<p class="lead">The <b>weekly chart</b> says keep watching. Up to 9.5% is inside its limits. A <b>faster chart</b> that updates after every unit rang on October 2.</p>
+<p class="lead">So I would look into it that day, but not stop the line. The next two weeks came back down.</p></div>
+<div><h3>Units that failed, by week</h3><div id="pchart"></div><h3 style="margin-top:34px">The faster chart, unit by unit</h3><div id="cusum"></div>
+<p class="fine">Shaded: what chance alone allows. The faster chart (a CUSUM) builds up when failures run high or low, rings at the line, then learns a new normal from the next 200 units. It is set to give one false alarm in about 1,500 units.</p></div></section>
+
+<section><h2>Nine sensors really moved</h2>
+<div class="intro"><p class="lead">Put ordinary control limits on every sensor and 97% of later units set off an alarm. Nobody would trust that screen for long.</p>
+<p class="lead">So I widened the limits until all 432 charts together had a 5% chance of one false alarm. Nine sensors still crossed them.</p></div>
+<div class="plot"><div id="moves"></div></div>
+<p class="fine">Each point is the middle reading of 25 units in a row, on a squeezed scale so the big jumps fit. <em>Red</em> means outside the limits. The first 400 units set what counts as normal, so these charts can’t see a move before August 22, or explain what changed around August 21. Sensor names are hidden in the public data.</p></section>
+
+<section><h2>What I would tell the factory</h2>
+<ol class="dmaic">
+<li><b>Define</b><p>6.6% of units fail. That is 66,369 per million, or a sigma level of 3.0.</p></li>
+<li><b>Measure</b><p>Drop the dead weight first. 116 sensors never change and 28 are mostly blank, which leaves 446 of 590.</p></li>
+<li><b>Analyze</b><p>Find out what happened between August 18 and 28. Failures fell by more than two thirds, and nothing in the data says why.</p></li>
+<li><b>Improve</b><p>Don’t install the alarm. Check every unit if a miss costs well over 20 checks, and none if it costs well under.</p></li>
+<li><b>Control</b><p>Run both charts. Test any new alarm silently first, for about 1,440 units or ten weeks, before anyone acts on it.</p></li></ol>
+<p class="fine">This is a study of public data. Nothing was changed at the factory, so Improve and Control are recommendations.</p></section>
+
+<section id="evidence"><h2>Check the work</h2><ul class="files">
+<li><a href="case-study.pdf" target="_blank" rel="noopener"><b>One-page summary</b><span>The problem, the result and the recommendation</span><small>PDF, 1 page</small></a></li>
+<li><a href="engineering-report.pdf" target="_blank" rel="noopener"><b>Engineering report</b><span>The full DMAIC study, with every chart, method and limit</span><small>PDF</small></a></li>
+<li><a href="quality-cost-model.xlsx" download><b>Cost model</b><span>Change the costs and see which inspection plan wins</span><small>Excel</small></a></li>
+<li><a href="methods.html"><b>Methods and limits</b><span>Rules set in advance, every model tried, and what this can’t show</span><small>Web page</small></a></li>
+<li><a href="https://github.com/malekjeneidi/malekjeneidi.github.io/tree/main/first-pass/code" target="_blank" rel="noopener"><b>Code</b><span>SQL for the data, Python for the models, R for the control charts, JavaScript for the 3D</span><small>GitHub</small></a></li></ul></section>
+
+<section class="limits"><h3>Data and assumptions</h3><div>
+<p>The units, sensor readings and test results are real, recorded from July to October 2008. The factory isn’t named, and the data doesn’t say what the units or the building look like. The wafer and the 3D factory are my illustration.</p>
+<p>Real chip factories do use yellow light where wafers are printed, because white light would spoil them. That is where the colors come from.</p>
+<p>This is an independent study with no connection to the factory. Costs are assumptions you can change.</p>
+<p class="fine">Data: McCann, M. and Johnston, A. (2008), <a href="https://doi.org/10.24432/C54305" target="_blank" rel="noopener">SECOM</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Python, scikit-learn, SQL, R, Excel, JavaScript and Three.js. Built with AI assistance.</p></div></section>
+</main>
+<footer><h3>Four weeks. Your call.</h3><div class="btns"><a class="btn full" href="run.html">Run the line</a><a class="btn" href="../index.html#all-projects">All projects</a></div></footer>

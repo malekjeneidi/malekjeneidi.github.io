@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train an alarm | First Pass</title>
+<meta name="description" content="Train a failure alarm in your browser on real factory data, then test it the usual way and on units that came later.">
+<meta name="theme-color" content="#0c0b09">
+<link rel="canonical" href="https://malekjeneidi.github.io/first-pass/lab.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Malek Jeneidi"><meta property="og:url" content="https://malekjeneidi.github.io/first-pass/lab.html">
+<meta property="og:title" content="Train an alarm | First Pass"><meta property="og:description" content="Train a failure alarm in your browser on real factory data, then test it the usual way and on units that came later.">
+<meta property="og:image" content="https://malekjeneidi.github.io/first-pass/preview.jpg"><meta property="og:image:alt" content="A silicon wafer of 1,567 tiles in a yellow-lit chip factory, with failed units in red">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd21f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%2314110a'/%3E%3Crect x='17' y='11' width='5' height='5' fill='%23ff4f3a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css"><link rel="stylesheet" href="lab.css">
+<script>document.documentElement.className='js'</script>
+<script defer src="readings.js"></script><script defer src="data.js"></script><script defer src="lab.js"></script>
+</head><body class="lab">
+<a class="skip" href="#lab">Skip to the lab</a>
+<nav class="top" aria-label="First Pass"><a class="logo" href="index.html">First Pass</a><div><a href="index.html">Story</a><a href="run.html">Run the line</a><a href="lab.html" aria-current=page>Train an alarm</a><a href="dashboard.html">Dashboard</a><a href="methods.html">Methods</a></div><a class="home" href="../index.html">Malek Jeneidi</a></nav>
+<main><header><h1>Train an alarm</h1><p class="lead">Build your own model from 446 real sensors. It trains here, on your device, in a few seconds. Then it takes two tests: the usual one, and the one that matters.</p></header>
+<section id="lab"><div class="side"><label>Sensors to use<output id="kOut" for="k"></output><input type="range" id="k" min="0" max="11" value="5"></label>
+<label>How careful is it?<output id="cOut" for="c"></output><input type="range" id="c" min="0" max="6" value="3"></label>
+<button type="button" class="btn full" id="go" disabled>Train it</button><button type="button" class="btn" id="many" disabled>Train 40 random ones</button>
+<p class="fine">A careful model leans a little on many sensors. A loose one leans hard on a few. The page picks the sensors that best split failures from good units, using training units only. Or <a href="#own">pick your own</a>.</p></div>
+<div class="main"><div class="scores"><div><b id="s1">–</b><span>Usual test, shuffled</span></div><div><b id="s2">–</b><span>Units that came later</span></div><h2 id="said" role="status">Press “Train it”</h2></div>
+<div class="track"><div id="bar"></div></div><p id="luck"></p><canvas id="plane" role="img" aria-label="Chart of every alarm you train. Usual test score across, later score up."></canvas>
+<p id="count">Each dot you add is one alarm. Try a few.</p><p class="fine" id="uses">The circles are the seven models in the study.</p></div></section>
+<section class="pickers" id="own"><h2>Pick your own sensors</h2><p class="lead">Each square is a sensor. Brighter ones read more differently for failures. Tap the ones you trust, then train.</p><div class="btns" style="margin-top:18px"><button type="button" class="btn" id="clear" hidden>Clear my sensors</button></div><div id="grid"></div>
+<p class="fine" style="margin-top:16px">Careful: this brightness uses all 1,567 units, including the ones you will be tested on. Picking the bright ones is a small cheat, and it will make your scores look better than they are.</p></section>
+<section class="explain" style="padding-inline:0"><div><h3>Usual test</h3><p>Shuffle all the units, train on four fifths, test on the rest, and repeat five times. Old and new units sit side by side.</p></div><div><h3>Later units</h3><p>Train only on the past, score the next 100 units, move forward and repeat. This is how a real factory would use it.</p></div><div><h3>The score</h3><p>How often a failing unit is ranked riskier than a good one. 100% is perfect and 50% is a coin flip.</p></div></section>
+<p class="fine" style="margin-top:40px">Real readings from <a href="https://doi.org/10.24432/C54305" target="_blank" rel="noopener">SECOM</a> (McCann and Johnston, 2008, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), rounded to 254 steps so the page loads fast. The model is logistic regression, written from scratch in JavaScript. With 30 sensors and the balanced setting it gives nearly the same scores as the Python version. Built with AI assistance.</p></main>
+<footer><h3>See what happened to mine.</h3><div class="btns"><a class="btn full" href="index.html">The full story</a><a class="btn" href="run.html">Run the line</a></div></footer>
+<div id="tip" hidden></div>
+</body></html>

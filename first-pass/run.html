@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run the line | First Pass</title>
+<meta name="description" content="You run a chip factory for four real weeks. Ship everything, trust the alarm or check every unit, then see how your plan ranks against all 81.">
+<meta name="theme-color" content="#0c0b09">
+<link rel="canonical" href="https://malekjeneidi.github.io/first-pass/run.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Malek Jeneidi"><meta property="og:url" content="https://malekjeneidi.github.io/first-pass/run.html">
+<meta property="og:title" content="Run the line | First Pass"><meta property="og:description" content="You run a chip factory for four real weeks. Ship everything, trust the alarm or check every unit, then see how your plan ranks against all 81.">
+<meta property="og:image" content="https://malekjeneidi.github.io/first-pass/preview.jpg"><meta property="og:image:alt" content="A silicon wafer of 1,567 tiles in a yellow-lit chip factory, with failed units in red">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd21f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%2314110a'/%3E%3Crect x='17' y='11' width='5' height='5' fill='%23ff4f3a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css"><link rel="stylesheet" href="run.css">
+<script>document.documentElement.className='js'</script>
+<script defer src="data.js"></script><script defer src="run.js"></script>
+</head><body class="run">
+<a class="skip" href="#choose">Skip to the decision</a>
+<nav class="top" aria-label="First Pass"><a class="logo" href="index.html">First Pass</a><div><a href="index.html">Story</a><a href="run.html" aria-current=page>Run the line</a><a href="lab.html">Train an alarm</a><a href="dashboard.html">Dashboard</a><a href="methods.html">Methods</a></div><a class="home" href="../index.html">Malek Jeneidi</a></nav>
+<main><canvas id="scene" role="img" aria-label="A 3D production line. Wafers ride a belt through a test gate, then to a shipped rack or a caught rack."></canvas>
+<div class="hud"><div id="week"></div><div>Spent <output id="money">$0</output><i>Lower is better</i></div></div>
+<div class="tag" id="lBin"><b>0</b><i>caught</i></div><div class="tag" id="lShip"><b>0</b><i>shipped to customers</i></div>
+<div id="say" role="status"></div><div id="panel"></div></main>
+<section class="after"><h3>What is real here</h3><div><p>The 567 units, their order, and which ones failed are real, from September 22 to October 17, 2008. So are the alarm’s picks: it was trained only on units tested earlier.</p><p>The costs are made up, a check is assumed to always find the failure, and the 3D line is an illustration.</p>
+<p class="fine">Data: McCann and Johnston (2008), <a href="https://doi.org/10.24432/C54305" target="_blank" rel="noopener">SECOM</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Built with AI assistance.</p></div></section>
+<footer><h3>Think you can build a better alarm?</h3><div class="btns"><a class="btn full" href="lab.html">Train an alarm</a><a class="btn" href="index.html">The full story</a></div></footer>
+<div id="tip" hidden></div>
+</body></html>

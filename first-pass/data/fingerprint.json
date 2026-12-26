@@ -1,0 +1,10 @@
+{
+ "variance_kept": 0.47861440529006627,
+ "neighbour_days_apart": 4.140277777778465,
+ "random_days_apart": 22.928819444444343,
+ "failed_neighbour_share": 0.11923076923076922,
+ "passed_neighbour_share": 0.061289587605377074,
+ "gap": 0.05794118162539215,
+ "gap_expected_from_dates": 0.016099303328250696,
+ "p": 0.0009995002498750624
+}
