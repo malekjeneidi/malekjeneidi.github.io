@@ -120,7 +120,7 @@ function start() {
       let x = mix(u[0], v[0], k), y = mix(u[1], v[1], k), z = mix(u[2], v[2], k) + arc * (5 + rnd[i] * 16), s = 1, ang = arc * (rnd[i] - .5) * 2.6
       x += arc * (rnd[(i * 7) % N] - .5) * 9; y += arc * (rnd[(i * 13) % N] - .5) * 9
       if (gone[i]) { const g3 = layoutOf[b] === 3 ? k : 0; s = 1 - g3 }
-      if (intro < 1) { const e = clamp(intro * 1.9 - i / N * .9), q2 = 1 - Math.pow(1 - e, 3); z += (1 - q2) * (34 + rnd[i] * 30); s = q2; ang += (1 - q2) * 3 }
+      if (intro < 1) { const e = clamp(intro * 1.9 - i / N * .9), q2 = 1 - Math.pow(1 - e, 3); z += (1 - q2) * (34 + rnd[i] * 30); s *= q2; ang += (1 - q2) * 3 }
       const c = Math.cos(ang) * s, w = Math.sin(ang) * s, j = i * 16
       M[j] = c; M[j + 1] = 0; M[j + 2] = -w; M[j + 4] = 0; M[j + 5] = s; M[j + 6] = 0; M[j + 8] = w; M[j + 9] = 0; M[j + 10] = c; M[j + 12] = x; M[j + 13] = y; M[j + 14] = z; M[j + 15] = 1
       aDim.array[i] = mix(dim[layoutOf[a]][i], dim[layoutOf[b]][i], k)
@@ -146,7 +146,7 @@ function start() {
   function tick(t) {
     const dt = Math.min(60, t - last); last = t
     if (seen && !document.hidden) {
-      if (intro < 1) intro = Math.min(1, intro + dt / 2600)
+      if (intro < 1) intro = Math.min(1, intro + dt / (now > .3 ? 500 : 2600))
       const to = target(); now = still ? Math.round(to) : now + (to - now) * (1 - Math.exp(-dt / 95)); if (Math.abs(to - now) < 1e-4) now = to
       px += (tx - px) * .05; py += (ty - py) * .05; draw(t)
     }
