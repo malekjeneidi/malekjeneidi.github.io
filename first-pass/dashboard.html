@@ -31,7 +31,7 @@
 <p class="note" id="modelNote"></p>
 
 <div class="track"><div class="cap"><h2>Units, ranked by risk</h2><ul class="key"><li><i class="k ok"></i>Passed</li><li><i class="k hit"></i>Failed, caught</li><li><i class="k miss"></i>Failed, missed</li><li><i class="k zone"></i>Checked</li></ul></div>
-<p>Higher means the model calls it riskier. A working alarm would pull the pink dots to the top. The first 400 units have no ranking, so their height means nothing.</p><canvas id="river" role="img" aria-label="Every unit in test order, placed by its risk rank"></canvas></div>
+<p>Higher means the model calls it riskier. A working alarm would pull the red dots to the top. The first 400 units have no ranking, so their height means nothing.</p><canvas id="river" role="img" aria-label="Every unit in test order, placed by its risk rank"></canvas></div>
 <div class="track"><div class="cap"><h2>Failures each week</h2><ul class="key"><li><i class="k line"></i>Units that failed</li><li><i class="k band"></i>What chance allows</li></ul></div><canvas id="weeks" role="img" aria-label="Weekly failure rate with control limits"></canvas></div>
 <div class="track"><div class="cap"><h2>432 sensors, drifting</h2><ul class="key"><li><i class="k lo"></i>Below normal</li><li><i class="k hi2"></i>Above normal</li></ul></div>
 <p>Each row is a sensor, sorted by where it ended up. Select a row to open its chart below.</p><canvas id="heat" tabindex="0" role="img" aria-label="Heat map of 432 sensors over time. Use the arrow keys to choose a sensor."></canvas></div>

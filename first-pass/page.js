@@ -72,12 +72,12 @@
   }
   // The faster chart: a CUSUM updated after every unit, drawn as a share of its alarm line
   function drawC() {
-    const el = $('cusum'), W = el.clientWidth, H = 210, L = 44, B = 30, T = 26, P = D.live.path, x = u => L + u / 1567 * (W - L - 6), y = v => H - B - Math.min(v, 1.12) / 1.12 * (H - B - T), sig = D.live.signals
+    const el = $('cusum'), W = el.clientWidth, H = 210, L = 50, B = 30, T = 26, P = D.live.path, x = u => L + u / 1567 * (W - L - 6), y = v => H - B - Math.min(v, 1.12) / 1.12 * (H - B - T), sig = D.live.signals
     let o = `<svg width="${W}" height="${H}" role="img" aria-label="${sig.map(s => `Rang on ${day(s.date.slice(0, 10))}: ${s.direction}`).join('. ')}">`, from = 1
     for (const s of sig) { o += `<rect x="${x(from)}" y="${T}" width="${x(Math.min(1567, from + 199)) - x(from)}" height="${H - B - T}" fill="#f8f4e8" opacity=".05"/>`; from = s.unit + 1 }
     o += `<line x1="${L}" x2="${W - 6}" y1="${y(0)}" y2="${y(0)}" stroke="#322d20"/><line x1="${L}" x2="${W - 6}" y1="${y(1)}" y2="${y(1)}" stroke="#f8f4e8" stroke-width="1.2"/><text x="${L - 8}" y="${y(1) + 5}" text-anchor="end">Rings</text>`
     for (const [k, c] of [[1, '#ffd21f'], [2, '#ff4f3a']]) o += `<path d="${P.map((p, i) => (i && p[0] === P[i - 1][0] + 1 ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[k]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`
-    sig.forEach((s, i) => { const c = s.direction === 'worse' ? '#ff4f3a' : '#ffd21f', end = i === sig.length - 1; o += `<circle cx="${x(s.unit)}" cy="${y(1)}" r="6" fill="${c}" stroke="#0c0b09" stroke-width="2"/><text class="hi" x="${x(s.unit) + (end ? 4 : 0)}" y="16" text-anchor="${end ? 'end' : 'middle'}">${day(s.date.slice(0, 10))}</text>` })
+    sig.forEach((s, i) => { const c = s.direction === 'worse' ? '#ff4f3a' : '#ffd21f', end = i === sig.length - 1; o += `<circle cx="${x(s.unit)}" cy="${y(1)}" r="6" fill="${c}" stroke="#0c0b09" stroke-width="2"/><text class="hi" x="${x(s.unit) + (end ? 4 : 0)}" y="16" text-anchor="${end ? 'end' : 'middle'}">${end && W < 480 ? '' : day(s.date.slice(0, 10))}</text>` })
     ;[1, 500, 1000, 1500].forEach(u => { o += `<text x="${x(u)}" y="${H - 6}" text-anchor="${u === 1 ? 'start' : 'middle'}">${u === 1 ? 'Unit 1' : u.toLocaleString('en-US')}</text>` })
     el.innerHTML = o + '</svg><div class="key"><span><i style="background:#ff4f3a"></i>Getting worse</span><span><i style="background:#ffd21f"></i>Getting better</span><span><i style="background:#f8f4e8;opacity:.18"></i>Learning what is normal</span></div>'
   }

@@ -11,14 +11,14 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).parent.parent; D = ROOT / "data"
 u = pd.read_csv(D / "units.csv", parse_dates=["tested_at"]); mc = pd.read_csv(D / "model_comparison.csv"); mv = pd.read_csv(D / "sensor_moves.csv"); s = json.loads((D / "summary.json").read_text())
-NAVY, BLUE, INK = "0B1D5C", "DCE6FF", "1B2440"
+NAVY, BLUE, INK = "1A1710", "FFF0A8", "25221A"
 F = lambda **k: Font(name="Arial", size=k.pop("size", 11), color=k.pop("color", INK), **k)
-thin = Side(style="thin", color="C9D2EA"); wb = Workbook()
+thin = Side(style="thin", color="DDD6C2"); wb = Workbook()
 
 
 def sheet(name, title, note, widths):
     w = wb.create_sheet(name); w.sheet_view.showGridLines = False
-    w["A1"] = title; w["A1"].font = F(size=18, bold=True, color=NAVY); w["A2"] = note; w["A2"].font = F(color="5A678C")
+    w["A1"] = title; w["A1"].font = F(size=18, bold=True, color=NAVY); w["A2"] = note; w["A2"].font = F(color="6B6553")
     w.row_dimensions[1].height = 28
     for i, x in enumerate(widths, 1): w.column_dimensions[L(i)].width = x
     w.page_setup.orientation = "landscape"; w.page_setup.fitToHeight = 1; w.sheet_properties.pageSetUpPr.fitToPage = True
@@ -39,19 +39,19 @@ def put(w, r, vals, fmt=None, c=1, bold=False):
 
 wb.remove(wb.active)
 # Cost model --------------------------------------------------------------------------------------
-w = sheet("Cost model", "Is checking worth it?", "Change the blue cells. Everything else recalculates. Costs are assumptions, not factory figures.", [44, 16, 16, 18, 18, 18, 22])
+w = sheet("Cost model", "Is checking worth it?", "Change the yellow cells. Everything else recalculates. Costs are assumptions, not factory figures.", [44, 16, 16, 18, 18, 18, 22])
 rows = [("Cost of checking one unit", 50, '"$"#,##0.00'), ("Cost of one missed failure", 600, '"$"#,##0.00'), ("Units to plan for", 1000, "#,##0"), ("Share of units checked in a partial plan", .2, "0%"), ("Failure rate", "=Yield!B13", "0.00%")]
 for i, (a, b, f) in enumerate(rows, 4):
-    w.cell(i, 1, a).font = F(); x = w.cell(i, 2, b); x.number_format = f; x.font = F(bold=True, color="1240C4"); x.fill = PatternFill("solid", fgColor=BLUE); x.border = Border(thin, thin, thin, thin)
-w["C8"] = "Later units, 1,001 to 1,567. Type over it to try another rate."; w["C8"].font = F(color="5A678C")
+    w.cell(i, 1, a).font = F(); x = w.cell(i, 2, b); x.number_format = f; x.font = F(bold=True, color="14110A"); x.fill = PatternFill("solid", fgColor=BLUE); x.border = Border(thin, thin, thin, thin)
+w["C8"] = "Later units, 1,001 to 1,567. Type over it to try another rate."; w["C8"].font = F(color="6B6553")
 for ref, lo, hi, msg in (("B4", 0, 1e7, "Enter a cost above 0"), ("B5", 0, 1e9, "Enter a cost above 0"), ("B6", 1, 1e8, "Enter a number of units"), ("B7", 0, 1, "Enter 0% to 100%"), ("B8", 0, 1, "Enter 0% to 100%")):
     v = DataValidation(type="decimal", operator="between", formula1=str(lo), formula2=str(int(hi)), showErrorMessage=True, error=msg); w.add_data_validation(v); v.add(ref)
 head(w, 10, ["Plan", "Units checked", "Failures caught", "Failures missed", "Cost of checks", "Cost of misses", "Total cost"])
 fmt = [None, "#,##0", "#,##0.0", "#,##0.0", '"$"#,##0', '"$"#,##0', '"$"#,##0']
 plan = [("Check nothing", "=0", "=0"), ("Check some, picked at random", "=B6*B7", "=B12*B8"), ("Check the model's riskiest 20%", "=B6*Models!H4/Models!I4", "=B13*Models!G4/Models!H4*B8/Yield!B13"), ("Check everything", "=B6", "=B6*B8")]
 for i, (n, k, c) in enumerate(plan, 11): put(w, i, [n, k, c, f"=$B$6*$B$8-C{i}", f"=B{i}*$B$4", f"=D{i}*$B$5", f"=E{i}+F{i}"], fmt)
-w.conditional_formatting.add("A11:G14", FormulaRule(formula=["$G11=MIN($G$11:$G$14)"], fill=PatternFill("solid", bgColor="FFD9EE"), font=Font(bold=True)))
-w["A15"] = "The cheapest plan is highlighted. The model's edge over random is 7 catches against 5.6 expected, which luck can explain."; w["A15"].font = F(color="5A678C")
+w.conditional_formatting.add("A11:G14", FormulaRule(formula=["$G11=MIN($G$11:$G$14)"], fill=PatternFill("solid", bgColor="FFD21F"), font=Font(bold=True)))
+w["A15"] = "The cheapest plan is highlighted. The model's edge over random is 7 catches against 5.6 expected, which luck can explain."; w["A15"].font = F(color="6B6553")
 w["A17"] = "Best plan without a proven alarm"; w["B17"] = '=IF(B5*B8>B4,"Check everything","Check nothing")'
 w["A18"] = "One missed failure costs as much as"; w["B18"] = "=B5/B4"; w["B18"].number_format = '0.0" checks"'
 w["A19"] = "Checking everything pays above"; w["B19"] = "=1/B8"; w["B19"].number_format = '0.0" checks"'
@@ -62,7 +62,7 @@ for i in range(9):
     r = 23 + i; put(w, r, [5 * i, f"=A{r}*$B$4*$B$6*$B$8", "=$B$4*$B$6", f'=IF(B{r}=C{r},"Same",IF(B{r}<C{r},"Check nothing","Check everything"))'], ["0", '"$"#,##0', '"$"#,##0', None])
 ch = LineChart(); ch.title = "Where the lines cross, checking starts to pay"; ch.height, ch.width = 8.5, 17; ch.add_data(Reference(w, min_col=2, max_col=3, min_row=22, max_row=31), titles_from_data=True); ch.set_categories(Reference(w, min_col=1, min_row=23, max_row=31))
 ch.x_axis.title = "One miss costs this many checks"; ch.y_axis.title = "Total cost"; ch.x_axis.delete = ch.y_axis.delete = False; ch.y_axis.number_format = '"$"#,##0'; ch.legend.position = "b"
-for q, c in zip(ch.series, ("D6338A", "2A60E0")): q.graphicalProperties.line.solidFill = c; q.graphicalProperties.line.width = 28000; q.smooth = False
+for q, c in zip(ch.series, ("D9301C", "14110A")): q.graphicalProperties.line.solidFill = c; q.graphicalProperties.line.width = 28000; q.smooth = False
 w.add_chart(ch, "F21"); w.freeze_panes = "A4"
 # Yield -------------------------------------------------------------------------------------------
 y = sheet("Yield", "How well does the line run?", "Formulas count the Units sheet.", [44, 18, 18, 18])
@@ -82,8 +82,8 @@ for i, d in enumerate(wk):
 ch = LineChart(); ch.title = "Units that failed each week"; ch.height, ch.width = 9.5, 24
 for c in (4, 6, 7, 8): ch.add_data(Reference(k, min_col=c, min_row=4, max_row=18), titles_from_data=True)
 ch.set_categories(Reference(k, min_col=1, min_row=5, max_row=18)); ch.x_axis.number_format = "mmm d"; ch.y_axis.number_format = "0%"; ch.x_axis.delete = ch.y_axis.delete = False; ch.legend.position = "b"; ch.y_axis.scaling.min = 0
-for q, (c, wd) in zip(ch.series, (("D6338A", 30000), ("2A60E0", 15000), ("8FA6DC", 12000), ("8FA6DC", 12000))): q.graphicalProperties.line.solidFill = c; q.graphicalProperties.line.width = wd; q.smooth = False
-ch.series[0].marker.symbol = "circle"; ch.series[0].marker.size = 7; ch.series[0].marker.graphicalProperties.solidFill = "D6338A"
+for q, (c, wd) in zip(ch.series, (("D9301C", 30000), ("14110A", 15000), ("C99B00", 12000), ("C99B00", 12000))): q.graphicalProperties.line.solidFill = c; q.graphicalProperties.line.width = wd; q.smooth = False
+ch.series[0].marker.symbol = "circle"; ch.series[0].marker.size = 7; ch.series[0].marker.graphicalProperties.solidFill = "D9301C"
 k.add_chart(ch, "A21")
 # Models ------------------------------------------------------------------------------------------
 m = sheet("Models", "Seven models, two tests", "50% is a coin flip. The first row is the model the rules picked before the final test.", [36, 16, 18, 16, 14, 14, 18, 16, 14])
@@ -95,7 +95,7 @@ head(z, 4, ["Sensor", "First unit outside", "Date", "Direction", "Furthest from 
 for i, r in enumerate(mv[mv.moved].sort_values(["moved_at_unit", "sensor_id"]).itertuples(), 5): put(z, i, [r.sensor_id, r.moved_at_unit, pd.Timestamp(r.moved_on).to_pydatetime(), r.direction, r.biggest_sd], ["0", "#,##0", "mmm d", None, "0.0"])
 # Control plan ------------------------------------------------------------------------------------
 p = sheet("Control plan", "Suggested control plan", "A recommendation. Nothing was put in place at the factory.", [26, 34, 34, 24, 46]); head(p, 4, ["What to watch", "How", "Limit", "How often", "What to do when it is outside"])
-for i, r in enumerate([("Units that fail the final test", "p chart, Weekly chart sheet", "Exact 3-sigma limits for that week's units", "Every week", "Hold the newest units, then compare what changed in that window. If a real change is confirmed, start new limits."),
+for i, r in enumerate([("Units that fail", "p chart (Weekly chart sheet) and a CUSUM", "Exact 3-sigma limits for that week's units", "Every week", "Hold the newest units, then compare what changed in that window. If a real change is confirmed, start new limits."),
     ("Sensors that moved", "Median of 25 units in a row", "About 7.5 standard deviations, two points in a row", "Every 25 units", "Ask whether a tool, setting or sensor was changed. Recalibrate or start a new baseline."),
     ("Inspection level", "Cost model sheet", "Failure rate times cost of a miss against cost of a check", "Every month, or after a confirmed change", "Switch between checking everything and checking nothing."),
     ("Any new alarm", "Run it silently next to production", "Score on later units clearly above 50%", "About 1,440 units", "Do not act on it until it passes. Test again after a process change.")], 5): put(p, i, r); p.row_dimensions[i].height = 64

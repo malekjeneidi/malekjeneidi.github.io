@@ -1,6 +1,6 @@
 <main>
 <div class="story"><div class="pin"><canvas id="scene" aria-hidden="true"></canvas><div id="marks" aria-hidden="true"></div>
-<header class="step hero"><h1>First Pass</h1><p class="lead">The chips in your phone have to pass a final test. On this real factory line, 104 of 1,567 units didn’t. With 590 sensors watching, could anyone have seen them coming?</p><div class="btns"><a class="btn full" href="run.html">Run the line yourself</a><a class="btn" href="dashboard.html">Open the dashboard</a></div><p class="cue">Scroll to follow the units</p></header>
+<header class="step hero"><h1>First Pass</h1><p class="lead">The chips in your phone were tested before they reached you. On this real factory line, 104 of 1,567 units failed. With 590 sensors watching, could anyone have seen them coming?</p><div class="btns"><a class="btn full" href="run.html">Run the line yourself</a><a class="btn" href="dashboard.html">Open the dashboard</a></div><p class="cue">Scroll to follow the units</p></header>
 <section class="step"><h2>Every tile is one real unit</h2><p class="lead">The oldest sits in the middle, the newest at the edge. The <em>red</em> ones failed, about 1 in 15. They crowd the middle, so whatever went wrong was worse early on.</p></section>
 <section class="step wide"><h2>Around August 21, something changed</h2><p class="lead">Before then, <b>14.2%</b> of units failed. Since then, <b>4.3%</b>. Each tower is one week, with its failures at the bottom.</p></section>
 <section class="step"><h2>The sensors saw it too</h2><p class="lead">Here each unit sits near the ones with the most similar sensor readings. Nothing told the map the date. Yet old units (dark) and new units (gold) drift apart.</p><p class="lead">This was not one steady process. It kept moving.</p></section>
@@ -16,7 +16,7 @@
 <p class="fine">50% is a coin flip. The later units include only 28 failures, so the true score there could be anywhere from 41% to 63%. The thin line shows that range.</p></div></section>
 
 <section id="real"><h2>This trap is everywhere</h2>
-<p class="lead">Think of a student who gets the real exam mixed into the practice questions. The practice score looks great and means nothing. It has cost real companies and hospitals.</p>
+<p class="lead">Think of a student who gets the real exam mixed into the practice questions. The practice score looks great and says little about exam day. Real companies and hospitals have been caught by it.</p>
 <ul class="cases">
 <li><b>$304 million</b><h3>Zillow and house prices</h3><p>Zillow bought homes using price forecasts. In 2021 prices moved in ways it hadn’t predicted. It wrote down $304 million in one quarter and closed the business.</p><a href="https://www.cbsnews.com/news/zillow-layoffs-closing-zillow-offers-selling-homes" target="_blank" rel="noopener">CBS News</a></li>
 <li><b>76–83% to 63%</b><h3>A hospital sepsis alarm</h3><p>A warning tool for a deadly infection scored 76 to 83% by its maker’s numbers. Tested at another hospital, it scored 63% and missed two of every three cases.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233" target="_blank" rel="noopener">JAMA Internal Medicine, 2021</a></li>
@@ -27,6 +27,9 @@
 <div class="doors"><a href="run.html"><img src="door-run.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><div><h3>Run the line</h3><p>Four real weeks. Ship it, trust the alarm or check everything. Your plan is ranked against all 81.</p></div></a>
 <a href="lab.html"><img src="door-lab.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><div><h3>Train an alarm</h3><p>Build your own model on real sensor data and see if it survives the test mine failed.</p></div></a>
 <a href="dashboard.html"><img src="door-dash.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><div><h3>Open the dashboard</h3><p>Replay the factory unit by unit and watch 432 sensors drift.</p></div></a></div></section>
+
+<section id="film"><h2>The whole story in 47 seconds</h2>
+<video controls playsinline preload="none" poster="film.jpg" width="1920" height="1080"><source src="first-pass.mp4" type="video/mp4"></video><p class="fine">Captions on screen, no sound.</p></section>
 
 <section id="pay"><h2>So when is checking worth it?</h2>
 <p class="lead">Without a proven alarm, the best plan is all or nothing. It depends on one number: how much a missed failure costs compared with a check.</p>

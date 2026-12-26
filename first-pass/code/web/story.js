@@ -61,7 +61,7 @@ async function start() {
   const W = narrow ? 4 : 8, GAP = narrow ? 1.1 : 2.2, base = narrow ? 25 : 12.5, step = W + GAP, weekX = w => (w - 6.5) * step, byWeek = D.weeks.map(() => [[], []])
   D.week.forEach((w, i) => byWeek[w][fail[i] ? 0 : 1].push(i)); byWeek.forEach((b, w) => [...b[0], ...b[1]].forEach((i, j) => put(1, i, weekX(w) + (j % W) - (W - 1) / 2, Math.floor(j / W) - base)))
 
-  for (let i = 0; i < N; i++) { let [x, y, z] = D.map.slice(i * 3, i * 3 + 3); if (x < -600) x += 610; put(2, i, (x - 10) * .115, (y + 30) * .115, z * .115) }     // the far island is moved closer so it fits
+  for (let i = 0; i < N; i++) { let [x, y, z] = D.map.slice(i * 3, i * 3 + 3); if (x < -600) x += 755; put(2, i, (x - 10) * .115, (y + 30) * .115, z * .115) }     // the far island is moved closer so it fits
 
   const wall = (k, inside, outside, rows) => {
     const a = Math.ceil(inside.length / rows), b = Math.ceil(outside.length / rows), full = a + b + 2.2, x0 = -full / 2 + .5
@@ -108,9 +108,9 @@ async function start() {
   /* Scroll and drawing -------------------------------------------------------------------------- */
   const steps = [...story.querySelectorAll('.step')], LAST = steps.length - 1, dots = document.getElementById('dots')
   if (dots) { dots.innerHTML = steps.map((s, i) => `<button type="button" aria-label="${s.querySelector('h1,h2').textContent}"></button>`).join(''); [...dots.children].forEach((b, i) => b.onclick = () => scrollTo({ top: story.offsetTop + i / LAST * (story.offsetHeight - innerHeight), behavior: still ? 'auto' : 'smooth' })) }
-  let vw = 0, vh = 0, now = 0, seen = true, intro = still || scrollY > 200 ? 1 : 0, last = 0, px = 0, py = 0, tx = 0, ty = 0, film = null, shown = -1
+  let vw = 0, vh = 0, now = 0, seen = true, intro = still || scrollY > 200 ? 1 : 0, last = 0, px = 0, py = 0, tx = 0, ty = 0, film = null, shown = -1, quality = 1, slow = 0
   const target = () => { const r = story.getBoundingClientRect(), s = clamp(-r.top / (r.height - innerHeight)) * LAST, k = Math.min(LAST - 1, Math.floor(s)); return k + ease(clamp((s - k - .22) / .56)) }
-  const size = () => { vw = pin.clientWidth; vh = pin.clientHeight; gl.setPixelRatio(film ? 1 : Math.min(devicePixelRatio || 1, narrow ? 2 : 1.75)); gl.setSize(vw, vh, false); if (!film) now = target() }
+  const size = () => { vw = pin.clientWidth; vh = pin.clientHeight; gl.setPixelRatio(film ? 1 : Math.min(devicePixelRatio || 1, narrow ? 2 : 1.75) * quality); gl.setSize(vw, vh, false); if (!film) now = target() }
   const pose = i => (vw < 900 || vw / vh < 1.05 ? small : wide)[i], half = f => Math.tan(f * Math.PI / 360), T = tiles.instanceMatrix.array, gpos = gp.attributes.position.array
   const rnd = Float32Array.from({ length: N }, (_, i) => (Math.sin(i * 127.1) * 43758.5453 % 1 + 1) % 1)
   const place = (state, i, S, out) => { const k = layoutOf[state], p = P[k], x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2]
@@ -141,7 +141,7 @@ async function start() {
     stage.position.z = -dark * dark * 60
     frames.forEach((l, i) => { const q = clamp(1 - Math.abs(now - 4 - i) * 3.2); l.visible = q > 0; l.material.opacity = q })
 
-    const go = 1 - ease(clamp(intro / .92)), fov = mix(p.f, n.f, m) + go * 14, w = mix(p.w, n.w, m), h = mix(p.h, n.h, m), r = p.r.map((c, i) => mix(c, n.r[i], m)), hf = half(fov), asp = vw / vh
+    const go = (1 - ease(clamp(intro / .92))) * (1 - clamp(now * 2)), fov = mix(p.f, n.f, m) + go * 14, w = mix(p.w, n.w, m), h = mix(p.h, n.h, m), r = p.r.map((c, i) => mix(c, n.r[i], m)), hf = half(fov), asp = vw / vh
     world.rotation.set(mix(mix(p.x, n.x, m), -1.512, go * (1 - m)) + py * .03, mix(p.y, n.y, m) + px * .06 + go * .05, 0)
     const dist = Math.max(h / (2 * hf * (r[3] - r[1])), w / (2 * hf * asp * (r[2] - r[0]))) * 1.04 + go * 1750 * (1 - m)
     cam.fov = fov; cam.aspect = asp; cam.position.set(0, 0, dist); cam.lookAt(0, 0, 0)
@@ -155,8 +155,10 @@ async function start() {
   function tick(t) {
     const dt = Math.min(60, t - last); last = t
     if (film) return
+    // Slow computer? Draw fewer pixels, so the motion stays smooth
+    slow = dt > 26 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && quality > .5) { quality *= .75; slow = 0; const k = now; size(); now = k }
     if (seen && !document.hidden) {
-      if (intro < 1) intro = Math.min(1, intro + dt / (now > .15 ? 700 : 4600))
+      if (intro < 1) intro = now > .9 ? 1 : Math.min(1, intro + dt / (now > .15 ? 700 : 4600))
       const to = target(); now = still ? Math.round(to) : now + (to - now) * (1 - Math.exp(-dt / 95)); if (Math.abs(to - now) < 1e-4) now = to
       px += (tx - px) * .05; py += (ty - py) * .05; draw(t)
     }

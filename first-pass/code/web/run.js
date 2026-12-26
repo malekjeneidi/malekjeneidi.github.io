@@ -65,7 +65,7 @@ function build() {
   for (const x of [-.78, .78]) add(new RoundedBoxGeometry(.36, 2.1, .9, 4, .05), mats.white, x, 1.05, 0, gate); add(new RoundedBoxGeometry(1.92, .5, .9, 4, .06), mats.white, 0, 2.14, 0, gate); add(new THREE.BoxGeometry(1.94, .06, .92), mats.dark, 0, 1.86, 0, gate)
   const lamp = lit('#ffd21f'); add(new THREE.BoxGeometry(1.1, .05, .05), lamp, 0, 1.84, .44, gate); for (const x of [-.6, .6]) add(new THREE.BoxGeometry(.03, .7, .05), lamp, x, 1.3, .45, gate)
   const beamM = new THREE.MeshBasicMaterial({ color: '#ffcf3a', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: 2 }), beam = add(new THREE.PlaneGeometry(1.16, .86), beamM, 0, 1.38, 0, gate), spot = new THREE.PointLight('#ffc21a', 0, 4); spot.position.set(0, 1.5, 0); gate.add(spot)
-  { const c = document.createElement('canvas'); c.width = 512; c.height = 110; const g = c.getContext('2d'); g.fillStyle = '#0d0c09'; g.fillRect(0, 0, 512, 110); g.fillStyle = '#ffd21f'; g.font = '800 74px Saira, Arial Narrow, Arial'; g.textAlign = 'center'; g.fillText('FINAL TEST', 256, 81); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = add(new THREE.PlaneGeometry(1.5, .32), new THREE.MeshBasicMaterial({ map: t }), 0, 2.15, .456, gate) }
+  { const c = document.createElement('canvas'); c.width = 512; c.height = 110; const g = c.getContext('2d'); g.fillStyle = '#0d0c09'; g.fillRect(0, 0, 512, 110); g.fillStyle = '#ffd21f'; g.font = '800 74px Saira, Arial Narrow, Arial'; g.textAlign = 'center'; g.fillText('TEST GATE', 256, 81); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = add(new THREE.PlaneGeometry(1.5, .32), new THREE.MeshBasicMaterial({ map: t }), 0, 2.15, .456, gate) }
 
   // Racks: shipped on the right, caught on the left
   const cols = 27, gap = narrow ? .064 : .108, rows = Math.ceil(567 / cols), RX = narrow ? .74 : 2.72, RZ = narrow ? -1.5 : -1.5, turn = narrow ? 0 : .34, rack = (x, w, h, ry, y = 1.72) => { const r = new THREE.Group(); r.position.set(x, y, RZ); r.rotation.y = ry; scene.add(r); add(new RoundedBoxGeometry(w + .22, h + .22, .08, 3, .03), mats.dark, 0, 0, -.07, r); const f = lit(x > 0 ? '#6d6447' : '#ff4f3a'); add(new THREE.BoxGeometry(w + .24, .022, .03), f, 0, h / 2 + .11, 0, r); add(new THREE.BoxGeometry(w + .24, .022, .03), f, 0, -h / 2 - .11, 0, r); r.updateMatrixWorld(); return r }
@@ -74,8 +74,8 @@ function build() {
   const M = 567, geo = new THREE.CylinderGeometry(.155, .155, .022, 40), badA = new THREE.InstancedBufferAttribute(new Float32Array(M), 1), litA = new THREE.InstancedBufferAttribute(new Float32Array(M), 1); badA.setUsage(THREE.DynamicDrawUsage); litA.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aBad', badA); geo.setAttribute('aLit', litA)
   const mat = new THREE.MeshPhysicalMaterial({ color: '#a4a9a8', metalness: .92, roughness: .2, clearcoat: .6 })
   mat.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aBad,aLit;varying vec3 vS;varying vec3 vL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvS=vec3(aBad,aLit,normal.y);vL=position;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vS;varying vec3 vL;')
-    .replace('#include <color_fragment>', '#include <color_fragment>\nvec2 g=abs(fract(vL.xz/.034)-.5);float grid=smoothstep(.42,.47,max(g.x,g.y))*step(.5,vS.z)*step(length(vL.xz),.145);diffuseColor.rgb*=1.-grid*.75;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.04,.015),vS.x);')
-    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat an=atan(vL.z,vL.x);totalEmissiveRadiance+=vS.x*vec3(1.,.04,.015)*.45+(1.-vS.x)*(1.-grid)*(mix(vec3(.9,.55,.05),vec3(.2,.5,.5),length(vL.xz)/.155)*pow(abs(cos(an-.7)),10.)*.4+vS.y*vec3(1.,.62,.05)*.9);') }
+    .replace('#include <color_fragment>', '#include <color_fragment>\nvec2 g=abs(fract(vL.xz/.034)-.5);float grid=smoothstep(.42,.47,max(g.x,g.y))*step(.5,vS.z)*step(length(vL.xz),.145);diffuseColor.rgb*=1.-grid*.75;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.04,.015)*(1.-grid*.7),vS.x);')
+    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat an=atan(vL.z,vL.x);totalEmissiveRadiance+=vS.x*(1.-grid*.8)*vec3(1.,.04,.015)*.4+(1.-vS.x)*(1.-grid)*(mix(vec3(.9,.55,.05),vec3(.2,.5,.5),length(vL.xz)/.155)*pow(abs(cos(an-.7)),10.)*.4+vS.y*vec3(1.,.62,.05)*.9);') }
   const mesh = new THREE.InstancedMesh(geo, mat, M); mesh.frustumCulled = false; scene.add(mesh)
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qa = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), a = new THREE.Vector3(), sc = new THREE.Vector3(), zero = new THREE.Matrix4().makeScale(0, 0, 0)
 
@@ -106,7 +106,7 @@ function build() {
   }
   const say = t => { $('say').textContent = t; $('say').classList.toggle('on', !!t) }
   // Camera drifts slowly and leans with the pointer
-  let vw = 1, vh = 1, tx = 0, px = 0; const look = new THREE.Vector3(), v = new THREE.Vector3()
+  let quality = 1, slow = 0, vw = 1, vh = 1, tx = 0, px = 0; const look = new THREE.Vector3(), v = new THREE.Vector3()
   function place(paint) {
     px += (tx - px) * .04; const sway = still ? 0 : Math.sin(time * .16) * .16, tall = vw / vh < 1
     cam.position.set(px * .5 + sway, tall ? 2.3 : 2.35, tall ? 6.6 : 5.7); look.set(px * .1, tall ? 1.3 : 1.36, -2.4); cam.fov = tall ? 52 : 44; cam.aspect = vw / vh; cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld()
@@ -114,9 +114,9 @@ function build() {
     const s = items.filter(i => i && !i.caught && (i.old || clock - i.at > (Z1 - .5 - Z0) / SPEED)), c = items.filter(i => i && i.caught && (i.old || clock - i.at > (GATE - Z0) / SPEED)); $('lShip').firstChild.textContent = s.length; $('lBin').firstChild.textContent = c.length
     if (paint) gl.render(scene, cam)
   }
-  const size = () => { vw = canvas.clientWidth; vh = canvas.clientHeight; gl.setPixelRatio(Math.min(devicePixelRatio || 1, narrow ? 2 : 1.75)); gl.setSize(vw, vh, false) }
+  const size = () => { vw = canvas.clientWidth; vh = canvas.clientHeight; gl.setPixelRatio(Math.min(devicePixelRatio || 1, narrow ? 2 : 1.75) * quality); gl.setSize(vw, vh, false) }
   new ResizeObserver(size).observe(canvas); size(); if (matchMedia('(hover:hover)').matches && !still) addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1 }, { passive: true })
-  let last = 0; const tick = t => { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (!window.__run.film && !document.hidden) draw(dt); requestAnimationFrame(tick) }; requestAnimationFrame(tick)
+  let last = 0; const tick = t => { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; slow = dt > .026 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && quality > .5) { quality *= .75; slow = 0; size() } if (!window.__run.film && !document.hidden) draw(dt); requestAnimationFrame(tick) }; requestAnimationFrame(tick)
   line = {
     run(w, pl) { week = w; plan = pl; clock = 0; busy = true; fast = still ? 40 : 1; revealAt = 0; let order = 0; const n = weeks[w].length, dtt = 10.5 / n; weeks[w].forEach((u, k) => { const check = checks(u, pl), caught = check && u.bad; items[u.i - 1000] = { week: w, at: k * dtt, bad: u.bad, check, caught, slot: caught ? binN++ : shipN++, order: u.bad && !caught ? order++ : 0 } }); end = n * dtt + (Z1 - Z0) / SPEED + .9 },
     skip() { fast = 12 }, clear() { items.fill(null); shipN = binN = 0; badA.array.fill(0) }
