@@ -1,0 +1,37 @@
+{
+ "units": 1567,
+ "failures": 104,
+ "yield": 0.9336311423101468,
+ "dpmo": 66368.85768985322,
+ "sigma_level": 3.003393059139275,
+ "test_units": 567,
+ "test_failures": 28,
+ "test_fail_rate": 0.04938271604938271,
+ "model": "Gradient boosting",
+ "model_checked": 113,
+ "model_caught": 7,
+ "csp_i": 30,
+ "csp_f": 0.05,
+ "csp_checked": 0.25526014109347445,
+ "csp_caught": 0.23044642857142855,
+ "csp_gain": -0.024813712522045842,
+ "csp_p": 0.5467266366816592,
+ "csp_checked_units": 144.73250000000002,
+ "csp_caught_units": 6.4525,
+ "breakeven_all_or_random": 20.25,
+ "breakeven_model": 16.142857142857142,
+ "units_to_prove_auc": {
+  "0.6": {
+   "failures": 72,
+   "units": 1085
+  },
+  "0.65": {
+   "failures": 32,
+   "units": 482
+  },
+  "0.7": {
+   "failures": 18,
+   "units": 271
+  }
+ }
+}
