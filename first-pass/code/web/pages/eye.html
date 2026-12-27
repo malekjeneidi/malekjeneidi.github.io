@@ -1,0 +1,33 @@
+<main><header><h1>The AI inspector</h1><p class="lead">When a machine in a chip factory goes wrong, the dead chips form a shape. A ring. A scratch. A blob. I taught an AI to read those shapes, using real wafers. Draw one and see.</p></header>
+<section id="draw"><div class="pad"><canvas id="wafer" role="img" aria-label="A wafer you can draw on. Each square is one chip. Red means it failed."></canvas><div id="hint">Draw here</div>
+<div class="row" id="tools"><button type="button" data-t="2" aria-pressed="true">Break chips</button><button type="button" data-t="1" aria-pressed="false">Repair</button><button type="button" id="clear">New wafer</button><label>Brush<input type="range" id="size" min="0.6" max="4" step="0.2" value="1.4"></label></div>
+<p>Or load a real wafer:</p><div class="row" id="reals"></div></div>
+<div class="says"><h2 id="name" aria-live="polite"></h2><p id="sure"></p><h3>What an engineer checks first</h3><p class="check" id="cause"></p><ul class="bars" id="bars"></ul>
+<div class="row"><button type="button" id="heat" aria-pressed="true">Show where it looked</button></div><p class="fine" id="ms"></p><p class="fine" id="truth"></p></div></section>
+
+<section><h2>How it sees</h2><p class="lead">Nobody told it what a ring or a scratch is. It worked that out from about 40,000 examples. This is the wafer above, passing through its real layers.</p>
+<div class="stages"><div><canvas id="m0" data-cols="1"></canvas><h3>1. The wafer</h3><p>Every chip is a dot. Bright means dead.</p></div><div><canvas id="m1" data-cols="4"></canvas><h3>2. Edges and spots</h3><p>Small filters slide over it. Each one lights up for something simple, like a line or an edge.</p></div><div><canvas id="m2" data-cols="5"></canvas><h3>3. Bigger shapes</h3><p>Later layers combine those into parts of a ring, a streak or a patch.</p></div><div><div id="m3"></div><h3>4. A vote</h3><p>It adds up what it found and names the most likely shape. If it’s under 50% sure, it says so.</p></div></div>
+<p class="fine">A small convolutional neural network with 57,000 weights, built in PyTorch. It runs here in plain JavaScript, and nothing leaves your device.</p></section>
+
+<section id="duel"><h2>You against the AI</h2><p class="lead">Ten real wafers. The AI never saw them in training. Neither did you.</p>
+<div class="duel"><canvas id="quiz" role="img" aria-label="A real wafer map to identify"></canvas><div><div class="score"><p><b id="you">0</b>You</p><p><b id="ai">0</b>The AI</p></div><div id="ask" aria-live="polite"></div></div></div></section>
+
+<section class="band"><h2>Did it pass a fair test?</h2><p class="lead">My sensor AI taught me to be careful. Wafers made together look alike, so testing on their sisters is cheating. I held back <b>whole production lots</b> the AI had never seen.</p>
+<div class="stat" id="stat"></div><p class="fine" id="trap" style="margin-top:26px"></p></section>
+
+<section class="two"><div><h2>What it’s good at, and what it isn’t</h2><p class="lead" id="weak"></p><p class="lead">That’s why it doesn’t work alone. It sorts the easy ones in an instant and sends the rest to a person.</p></div><div><h3>Named correctly, by shape</h3><ul class="bars big" id="recall"></ul></div></section>
+
+<section class="two"><div><h2>Which problem do you fix first?</h2><p class="lead">A common problem isn’t always the expensive one. So I counted the chips each shape costs, beyond what a normal wafer loses.</p><p class="lead" id="first"></p></div><div><h3>Extra chips lost, in millions</h3><ul class="bars big" id="pareto"></ul></div></section>
+
+<section><h2>From shape to cause</h2><p class="lead">The shape is a clue, like a footprint. It tells an engineer which machine to look at first.</p><ul id="causes"></ul>
+<p class="fine">Common starting points from published papers, which don’t always agree. A real factory confirms the cause by checking the machine’s history.</p></section>
+
+<section><h2>Real factories do this</h2><ul class="cases">
+<li><b>Millions a day</b><h3>TSMC</h3><p>TSMC says its automatic defect classification processes millions of images every day, using machine learning.</p><a href="https://www.tsmc.com/japanese/dedicatedFoundry/services/apm_intelligent_packaging_fab/intelligentFab_automation" target="_blank" rel="noopener">TSMC</a></li>
+<li><b>Finding isn’t naming</b><h3>Andrew Ng, Landing AI</h3><p>His company worked with a chip maker whose machines could spot flaws but struggled to sort them into types. That sorting is what this AI does.</p><a href="https://blogs.nvidia.com/blog/andrew-ng-ai-factory-landing/" target="_blank" rel="noopener">Nvidia blog</a></li>
+<li><b id="unl"></b><h3>What mine could do</h3><p id="unlp"></p></li></ul></section>
+
+<section class="limits"><h3>Data and limits</h3><div><p>The maps are real, from 811,457 wafers. Experts labeled about 173,000 of them, and they sometimes disagree. So some of the AI’s “mistakes” may be the label’s. These are older chips, not AI chips. The factory isn’t named.</p><p>It reads wafers after they’re tested. It doesn’t repair a chip. It helps find the cause so the next ones come out right.</p>
+<p class="fine">Wu, M., Jang, J. and Chen, J. (2015), “Wafer Map Failure Pattern Recognition and Similarity Ranking for Large-Scale Data Sets,” IEEE Transactions on Semiconductor Manufacturing 28(1). MIR Lab, National Taiwan University. <a href="https://www.kaggle.com/datasets/qingyi/wm811k-wafer-map" target="_blank" rel="noopener">Kaggle copy</a>, public domain. Testing by production lot follows open projects on GitHub, including <a href="https://github.com/Gautam-25mm06004/wm811k-wafer-defect-patterns" target="_blank" rel="noopener">this one</a>. <a href="methods.html#eye">Full method</a>. Built with AI assistance.</p></div></section>
+</main>
+<footer><h3>Now run the factory.</h3><div class="btns"><a class="btn full" href="run.html">Run the line</a><a class="btn" href="index.html">The full story</a></div></footer>

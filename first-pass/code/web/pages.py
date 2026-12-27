@@ -3,9 +3,11 @@ from pathlib import Path
 import re
 W = Path(__file__).parent; ROOT = W.parent.parent; URL = "https://malekjeneidi.github.io/first-pass/"
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd21f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%2314110a'/%3E%3Crect x='17' y='11' width='5' height='5' fill='%23ff4f3a'/%3E%3C/svg%3E"
-MENU = [("index", "Story"), ("run", "Run the line"), ("lab", "Train an alarm"), ("dashboard", "Dashboard"), ("methods", "Methods")]
+MENU = [("index", "Story"), ("make", "How chips are made"), ("eye", "The AI inspector"), ("run", "Run the line"), ("lab", "Train an alarm"), ("dashboard", "Dashboard"), ("methods", "Methods")]
 PAGES = {
-    "index": ("First Pass, a chip factory quality study by Malek Jeneidi", "Fly into a chip factory. 1,567 real units, 590 sensors, 104 failures. Could anyone have seen them coming? An industrial engineering project by Malek Jeneidi.", ["page.css"], ["data.js", "sensors.js", "story.js", "page.js"], "#why", "Skip the 3D story"),
+    "index": ("First Pass: teaching AI to catch broken chips, by Malek Jeneidi", "AI runs on chips, and some come out broken. AI inspectors, control charts and a cost rule, tested on real chip factory data. An industrial engineering project by Malek Jeneidi.", ["page.css"], ["data.js", "sensors.js", "eye.js", "story.js", "page.js"], "#why", "Skip the 3D story"),
+    "make": ("How an AI chip is made | First Pass", "From sand to data center in 3D: silicon, EUV lithography, layers, testing, and why one bad step can cost half a billion dollars.", ["page.css", "make.css"], ["eye.js", "make.js", "make-page.js"], "#math", "Skip the 3D story"),
+    "eye": ("The AI inspector | First Pass", "Draw a defect on a wafer and an AI names it live. Trained on real wafers and tested on production lots it had never seen.", ["page.css", "eye.css"], ["eye.js", "inspector.js"], "#draw", "Skip to the wafer"),
     "run": ("Run the line | First Pass", "You run a chip factory for four real weeks. Ship everything, trust the alarm or check every unit, then see how your plan ranks against all 81.", ["page.css", "run.css"], ["data.js", "run.js"], "#choose", "Skip to the decision"),
     "lab": ("Train an alarm | First Pass", "Train a failure alarm in your browser on real factory data, then test it the usual way and on units that came later.", ["page.css", "lab.css"], ["readings.js", "data.js", "lab.js"], "#lab", "Skip to the lab"),
     "dashboard": ("Dashboard | First Pass", "Replay 1,567 real units, set the inspection level and see what gets caught, what it costs and which sensors drift.", ["page.css", "dashboard.css"], ["data.js", "sensors.js", "dashboard.js"], "#replay", "Skip to the replay"),

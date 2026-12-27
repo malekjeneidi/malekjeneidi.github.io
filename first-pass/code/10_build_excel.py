@@ -3,7 +3,7 @@ import json, re, subprocess, tempfile, zipfile
 from pathlib import Path
 import pandas as pd
 from openpyxl import Workbook, load_workbook
-from openpyxl.chart import LineChart, Reference
+from openpyxl.chart import BarChart, LineChart, Reference
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
@@ -93,6 +93,13 @@ for i, r in enumerate(mc.sort_values(["chosen", "shuffled_auc"], ascending=False
 z = sheet("Sensors that moved", "Nine sensors that really moved", "Out of 432 charted. Limits allow a 5% chance of one false alarm across all of them. Names are hidden in the data.", [14, 18, 16, 14, 26])
 head(z, 4, ["Sensor", "First unit outside", "Date", "Direction", "Furthest from normal (standard deviations)"])
 for i, r in enumerate(mv[mv.moved].sort_values(["moved_at_unit", "sensor_id"]).itertuples(), 5): put(z, i, [r.sensor_id, r.moved_at_unit, pd.Timestamp(r.moved_on).to_pydatetime(), r.direction, r.biggest_sd], ["0", "#,##0", "mmm d", None, "0.0"])
+# Wafer patterns ----------------------------------------------------------------------------------
+if (D / "wafer_eye.json").exists():
+    e = json.loads((D / "wafer_eye.json").read_text()); q = sheet("Wafer patterns", "Which defect pattern do you fix first?", "Extra failed chips beyond a normal wafer, from 172,950 labeled wafers. Change the value of a chip to see it in money.", [22, 14, 22, 16, 18, 20, 22])
+    q["A4"] = "Value of one chip (made up)"; q["B4"] = 5; q["B4"].number_format = '"$"#,##0.00'; q["B4"].fill = PatternFill("solid", fgColor=BLUE); q["A4"].font = F(); q["B4"].font = F(bold=True)
+    head(q, 6, ["Pattern", "Wafers", "Extra chips lost", "Share of loss", "Running total", "Loss in money", "AI names it correctly"]); L_ = sorted(e["loss"].items(), key=lambda v: -v[1]["extra_chips"])
+    for i, (k_, v) in enumerate(L_, 7): put(q, i, [k_, v["wafers"], round(v["extra_chips"]), f"=C{i}/SUM($C$7:$C$14)", f"=SUM($C$7:C{i})/SUM($C$7:$C$14)", f"=C{i}*$B$4", e["lots"]["recall"][k_]], [None, "#,##0", "#,##0", "0%", "0%", '"$"#,##0', "0%"])
+    b = BarChart(); b.title = "Extra chips lost, by pattern"; b.height, b.width = 8.5, 20; b.add_data(Reference(q, min_col=3, min_row=6, max_row=14), titles_from_data=True); b.set_categories(Reference(q, min_col=1, min_row=7, max_row=14)); b.legend = None; b.x_axis.delete = b.y_axis.delete = False; b.y_axis.number_format = "#,##0"; b.series[0].graphicalProperties.solidFill = "FFD21F"; q.add_chart(b, "A17")
 # Control plan ------------------------------------------------------------------------------------
 p = sheet("Control plan", "Suggested control plan", "A recommendation. Nothing was put in place at the factory.", [26, 34, 34, 24, 46]); head(p, 4, ["What to watch", "How", "Limit", "How often", "What to do when it is outside"])
 for i, r in enumerate([("Units that fail", "p chart (Weekly chart sheet) and a CUSUM", "Exact 3-sigma limits for that week's units", "Every week", "Hold the newest units, then compare what changed in that window. If a real change is confirmed, start new limits."),
@@ -109,7 +116,7 @@ for r in range(2, len(u) + 2): n.cell(r, 2).number_format = "mmm d, yyyy h:mm"; 
 for c, x in zip("ABCD", (10, 22, 10, 16)): n.column_dimensions[c].width = x
 n.freeze_panes = "A2"; n.auto_filter.ref = f"A1:D{len(u)+1}"
 t = sheet("Notes", "Notes", "", [110])
-for i, v in enumerate(["Unit results are real and public: McCann, M. and Johnston, A. (2008), SECOM, UCI Machine Learning Repository, https://doi.org/10.24432/C54305, CC BY 4.0. Sorted by test time.", "All costs are assumptions. A check is assumed to always find the failure.", "Later units are 1,001 to 1,567. No model saw them before it was scored on them.", "This is an independent study with no connection to the factory. Built with AI assistance."], 3): t.cell(i, 1, v).font = F(); t.cell(i, 1).alignment = Alignment(wrap_text=True); t.row_dimensions[i].height = 32
+for i, v in enumerate(["Unit results are real and public: McCann, M. and Johnston, A. (2008), SECOM, UCI Machine Learning Repository, https://doi.org/10.24432/C54305, CC BY 4.0. Sorted by test time.", "All costs are assumptions. A check is assumed to always find the failure.", "Later units are 1,001 to 1,567. No model saw them before it was scored on them.", "Wafer patterns: Wu, Jang and Chen (2015), WM-811K, public domain.", "This is an independent study with no connection to the factory. Built with AI assistance."], 3): t.cell(i, 1, v).font = F(); t.cell(i, 1).alignment = Alignment(wrap_text=True); t.row_dimensions[i].height = 32
 out = ROOT / "quality-cost-model.xlsx"; wb.save(out)
 
 # Excel shows blanks in Protected View when formulas have no stored results. LibreOffice works them out, and they are stored beside each formula.

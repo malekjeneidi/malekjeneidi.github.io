@@ -11,7 +11,7 @@ Rules set before looking at results:
   Scores   Macro F1 over the 9 classes (each counts the same, however rare). For the yes or no question, is there a
            pattern: share of patterned wafers caught and share of clean wafers flagged. 95% ranges come from
            resampling whole lots 1,000 times.
-  Usage    python 12_wafer_eye.py lots | random | report
+  Usage    python 12_wafer_eye.py lots | random | report | losses
 """
 import json, sys, time
 from pathlib import Path
@@ -63,6 +63,15 @@ def train(mode):
     m.load_state_dict(torch.load(W / f"eye_{mode}.pt")); np.savez(W / f"eye_{mode}.npz", test=te, prob=scores(m, x, te)); print(mode, "done")
 
 
+def losses(z):
+    """What each pattern costs: failed chips beyond the typical loss of the 200 clean wafers closest to it in size."""
+    label = z["label"]; i = np.flatnonzero(label >= 0); y, dies, rate = label[i], z["dies"][i], z["bad"][i] / z["dies"][i]; clean = np.flatnonzero(y == 0); clean = clean[np.argsort(dies[clean], kind="stable")]; size = dies[clean]; base = np.zeros(len(i))
+    for d in np.unique(dies):
+        near = clean[np.argsort(np.abs(size - d), kind="stable")[:200]] if (size == d).sum() < 200 else clean[size == d]; base[dies == d] = np.median(rate[near])
+    extra = (rate - base) * dies
+    return {"normal_fail_rate": float(np.median(rate[clean])), "loss": {NAMES[k]: {"wafers": int((y == k).sum()), "fail_rate": float(rate[y == k].mean()), "normal": float(base[y == k].mean()), "extra_chips": float(extra[y == k].sum())} for k in range(1, 9)}}
+
+
 def report():
     z = np.load(W / "wafers.npz"); label, lot, x = z["label"], z["lot"], torch.from_numpy(z["x"]); out = {"names": NAMES}
     for mode in ("lots", "random"):
@@ -73,12 +82,15 @@ def report():
             "caught": 1 - c[1:, 0].sum() / c[1:].sum(), "patterned": int(c[1:].sum()), "missed": int(c[1:, 0].sum()), "false_alarms": 1 - c[0, 0] / c[0].sum(), "flagged_clean": int(c[0, 1:].sum()), "clean": int(c[0].sum()),
             "recall": {NAMES[k]: c[k, k] / c[k].sum() for k in range(9)}, "precision": {NAMES[k]: c[k, k] / max(1, c[:, k].sum()) for k in range(9)}, "confusion": c.tolist()}
     tr, _, te = split("random", z, label, lot); out["random_share_with_sister_in_training"] = float(np.isin(lot[te], lot[tr]).mean())
-    # What each pattern costs: failed chips beyond what a clean wafer of the same size would lose
-    i = np.flatnonzero(label >= 0); rate = z["bad"][i] / z["dies"][i]; base = np.median(rate[label[i] == 0]); extra = (rate - base) * z["dies"][i]
-    out["normal_fail_rate"] = base; out["loss"] = {NAMES[k]: {"wafers": int((label[i] == k).sum()), "fail_rate": float(rate[label[i] == k].mean()), "extra_chips": float(extra[label[i] == k].sum())} for k in range(1, 9)}
+    out.update(losses(z))
     # Read every wafer nobody labelled, to time it
     m = net(); m.load_state_dict(torch.load(W / "eye_lots.pt")); rest = np.flatnonzero(label < 0); t = time.time(); g = scores(m, x, rest).argmax(1); out["unlabelled"] = {"wafers": len(rest), "seconds": time.time() - t, "found": {NAMES[k]: int((g == k).sum()) for k in range(9)}}
     (D / "wafer_eye.json").write_text(json.dumps(out, indent=1, default=float) + "\n"); print(json.dumps({k: v for k, v in out.items() if k != "names"}, default=lambda v: round(float(v), 4))[:3800])
 
 
-if __name__ == "__main__": report() if sys.argv[1] == "report" else train(sys.argv[1])
+def again():
+    """Work out the losses again without rerunning the network."""
+    f = D / "wafer_eye.json"; out = json.loads(f.read_text()); out.update(losses(np.load(W / "wafers.npz"))); f.write_text(json.dumps(out, indent=1) + "\n"); print(json.dumps({k: out[k] for k in ("normal_fail_rate", "loss")}, indent=0))
+
+
+if __name__ == "__main__": again() if sys.argv[1] == "losses" else report() if sys.argv[1] == "report" else train(sys.argv[1])

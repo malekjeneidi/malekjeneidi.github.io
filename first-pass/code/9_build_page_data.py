@@ -37,6 +37,7 @@ FP = {
     "map": [int(round(v * 1000)) for v in read("fingerprint_map.csv")[["x", "y", "z"]].to_numpy().ravel()],
     "prob": json.loads((D / "probability.json").read_text()), "print": json.loads((D / "fingerprint.json").read_text()),
     "live": {"signals": json.loads(read("live_signals.csv").to_json(orient="records")), "path": read("live_chart.csv").round(3).to_numpy().tolist()},
+    "eye": {k: v for k, v in json.loads((D / "wafer_eye.json").read_text())["lots"].items() if k in ("caught", "macro_f1", "false_alarms", "wafers", "patterned", "missed", "lots")} if (D / "wafer_eye.json").exists() else {"caught": 0},
     "points": {"date": [d[:10] for d in pt.date], "first": pt.first_unit.tolist(), "fail": pt.failures.tolist(), "out": pt.sensors_out.tolist(), "units": pt.units.tolist()},
 }
 (ROOT / "data.js").write_text("// Written by code/6_build_page_data.py\nwindow.FP=" + json.dumps(FP, separators=(",", ":")) + ";\n")
